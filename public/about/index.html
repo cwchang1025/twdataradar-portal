@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>關於本站｜定位、更新機制與隱私原則｜TW Data Radar</title>
+  <meta name="description" content="了解 TW Data Radar 台灣資料雷達的平台定位、自動化跨板資料彙整與去重機制、個資遮蔽隱私保護原則、免責聲明與聯絡方式，掌握本站運作標準。" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/svg+xml" href="/shared/favicon.svg" />
+  <link rel="canonical" href="https://twdataradar.com/about/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="TW Data Radar" />
+  <meta property="og:title" content="關於本站｜定位、更新機制與隱私原則｜TW Data Radar" />
+  <meta property="og:description" content="了解 TW Data Radar 台灣資料雷達的平台定位、自動化跨板資料彙整與去重機制、個資遮蔽隱私保護原則、免責聲明與聯絡方式，掌握本站運作標準。" />
+  <meta property="og:url" content="https://twdataradar.com/about/" />
+  <meta property="og:image" content="https://twdataradar.com/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="關於本站｜定位、更新機制與隱私原則｜TW Data Radar" />
+  <meta name="twitter:description" content="了解 TW Data Radar 台灣資料雷達的平台定位、自動化跨板資料彙整與去重機制、個資遮蔽隱私保護原則、免責聲明與聯絡方式，掌握本站運作標準。" />
+  <meta name="twitter:image" content="https://twdataradar.com/og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("twdr_theme") || localStorage.getItem("taipei_market_theme") || localStorage.getItem("ecoupon_theme");
+        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/portal.css?v=20261208a" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://twdataradar.com/#organization",
+        "name": "TW Data Radar 台灣資料雷達",
+        "url": "https://twdataradar.com/",
+        "email": "twdataradar@gmail.com"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "TW Data Radar 首頁",
+            "item": "https://twdataradar.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "關於本站",
+            "item": "https://twdataradar.com/about/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="sr-topbar">
+    <div class="sr-container sr-topbar-inner">
+      <div class="sr-topbar-left">
+        <a href="/" class="sr-brand">
+          <span class="sr-brand-dot" aria-hidden="true"></span>
+          <span>TW Data Radar</span>
+        </a>
+        <nav class="sr-nav" aria-label="主要導覽">
+          <a href="/" class="sr-nav-link">首頁</a>
+          <a href="/ptt/ticket/" class="sr-nav-link">電子票券</a>
+          <a href="/ptt/give/" class="sr-nav-link">免費贈送</a>
+          <a href="/ptt/trade/" class="sr-nav-link">二手交易</a>
+        </nav>
+      </div>
+
+      <div class="sr-topbar-right">
+        <a href="/about/" class="sr-topbar-link" aria-current="page">關於本站</a>
+        <button type="button" id="theme-toggle" class="sr-icon-btn" title="切換淺色 / 深色模式" aria-label="切換淺色或深色模式">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sr-subheader" aria-label="頁面標題">
+    <div class="sr-container sr-subheader-inner">
+      <div class="sr-subheader-left">
+        <nav class="sr-breadcrumb" aria-label="麵包屑導覽">
+          <ol>
+            <li><a href="/">首頁</a></li>
+            <li aria-current="page">關於本站</li>
+          </ol>
+        </nav>
+        <h1 class="sr-page-title">關於 TW Data Radar 台灣資料雷達</h1>
+        <p class="sr-page-desc">整合台灣分散的公開即時資訊，提供結構化檢索與導流入口。</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="sr-main-band">
+    <div class="sr-container">
+      <div class="sr-article-stack">
+        <section class="sr-article-card">
+          <h2>網站定位與更新機制</h2>
+          <p>
+            TW Data Radar（twdataradar.com）旨在解決台灣各論壇與公開看板資訊分散、跨板搜尋不便的問題。透過自動化排程定時同步公開列表並進行結構化拆解，將多件商品、價格、效期與面交資訊整理為方便篩選的瀏覽介面。
+          </p>
+          <p>
+            目前平台優先提供 PTT 跨板即時彙整工具，涵蓋電子票券行情（<a href="/ptt/ticket/">/ptt/ticket/</a>）、雙北地方板免費贈送（<a href="/ptt/give/">/ptt/give/</a>）與二手交易（<a href="/ptt/trade/">/ptt/trade/</a>）。
+          </p>
+        </section>
+
+        <section class="sr-article-card">
+          <h2>隱私保護與免責聲明</h2>
+          <ul>
+            <li>本平台不搬運原始文章全文，並在匯出公開資料前自動遮蔽電話號碼、LINE ID 等個人聯絡資訊。</li>
+            <li>所有交易細節、價格與庫存狀態均以原來源網站為準，本網站僅提供索引與導流，不介入任何實際交易。</li>
+            <li>若原發文者希望修正或移除特定文章索引，歡迎透過下方電子郵件聯繫處理。</li>
+          </ul>
+        </section>
+
+        <section class="sr-article-card">
+          <h2>聯絡方式</h2>
+          <p>
+            如有資料異常回報、內容移除需求或合作建議，請來信：<a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sr-footer">
+    <div class="sr-container sr-footer-inner">
+      <div class="sr-footer-left">
+        <strong>© 2026 TW Data Radar</strong>
+        <span aria-hidden="true">·</span>
+        <span>台灣公開情報即時聚合站，僅提供資訊索引，不介入任何實際交易。</span>
+      </div>
+      <div class="sr-footer-right">
+        <a href="/">← 返回首頁</a>
+        <a href="/ptt/ticket/privacy.html">隱私權政策</a>
+        <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/portal-theme.js?v=20261208a" defer></script>
+  <script src="/shared/analytics.js?v=20261208a" defer></script>
+</body>
+</html>

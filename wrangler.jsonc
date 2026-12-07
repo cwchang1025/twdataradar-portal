@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "twdataradar-portal",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  // Phase 1C 驗收完畢後再解除下方註解並切換 Custom Domain：
+  // "routes": [
+  //   { "pattern": "twdataradar.com", "custom_domain": true }
+  // ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": false
+  },
+  "r2_buckets": [
+    {
+      "binding": "DATA_BUCKET",
+      "bucket_name": "twdataradar-data"
+    }
+  ]
+}
