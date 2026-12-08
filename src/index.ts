@@ -17,7 +17,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261208a";
+const ASSET_VER = "20261208b";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
