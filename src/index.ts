@@ -17,7 +17,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261208b";
+const ASSET_VER = "20261209a";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
@@ -129,6 +129,8 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
     ]
   }
   </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5030370458261229"
+     crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="sr-topbar">
@@ -375,7 +377,9 @@ async function respondWithEdgeCache(
 ): Promise<Response> {
   const cacheStorage = caches as unknown as { default?: Cache };
   const cache = cacheStorage?.default;
-  const cacheKey = new Request(c.req.url, { method: "GET" });
+  const keyUrl = new URL(c.req.url);
+  keyUrl.searchParams.set("__v", ASSET_VER);
+  const cacheKey = new Request(keyUrl.toString(), { method: "GET" });
 
   if (cache) {
     const cached = await cache.match(cacheKey);
