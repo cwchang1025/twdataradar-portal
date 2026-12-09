@@ -3,7 +3,7 @@
   "name": "twdataradar-portal",
   "main": "src/index.ts",
   "compatibility_date": "2025-12-01",
-  "workers_dev": true,
+  "workers_dev": false,
   "routes": [
     { "pattern": "twdataradar.com", "custom_domain": true }
   ],
