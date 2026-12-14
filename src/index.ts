@@ -17,7 +17,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261209a";
+const ASSET_VER = "20261215a";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
@@ -52,7 +52,7 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
   const ticketPill =
     typeof ticketActive === "number" ? `目前 ${ticketActive} 筆販售中` : "30 分鐘同步";
   const tradePill =
-    typeof tradeActive === "number" ? `架上 ${tradeActive} 件 · 雙北 26 板` : "雙北 26 板";
+    typeof tradeActive === "number" ? `架上 ${tradeActive} 件 · 7 縣市 35 板` : "7 縣市 35 板";
   const givePill =
     typeof giveActive === "number" ? `目前 ${giveActive} 件免費索取` : "免費索取";
 
@@ -72,7 +72,7 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>台灣資料雷達｜PTT 票券、二手與免費贈送｜TW Data Radar</title>
-  <meta name="description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、雙北 26 板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
+  <meta name="description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、全台 7 縣市 35 個地方板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="icon" type="image/svg+xml" href="/shared/favicon.svg" />
   <link rel="canonical" href="https://twdataradar.com/" />
@@ -80,14 +80,14 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="TW Data Radar" />
   <meta property="og:title" content="台灣資料雷達｜PTT 票券、二手與免費贈送｜TW Data Radar" />
-  <meta property="og:description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、雙北 26 板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
+  <meta property="og:description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、全台 7 縣市 35 個地方板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
   <meta property="og:url" content="https://twdataradar.com/" />
   <meta property="og:image" content="https://twdataradar.com/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="台灣資料雷達｜PTT 票券、二手與免費贈送｜TW Data Radar" />
-  <meta name="twitter:description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、雙北 26 板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
+  <meta name="twitter:description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、全台 7 縣市 35 個地方板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
   <meta name="twitter:image" content="https://twdataradar.com/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -179,14 +179,14 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
       <div class="sr-eyebrow">TW DATA RADAR · TAIWAN PUBLIC DATA AGGREGATOR</div>
       <h1 class="sr-hero-title">TW Data Radar｜台灣公開情報即時聚合與行情雷達</h1>
       <p class="sr-hero-sub">
-        自動彙整 PTT 公開看板之電子票券行情、雙北二手買賣與免費贈送情報，提供即時篩選、跨板去重與歷史價格趨勢查詢。
+        自動彙整 PTT 公開看板之電子票券行情、全台 7 縣市地方板二手買賣與免費贈送情報，提供即時篩選、跨板去重與歷史價格趨勢查詢。
       </p>
 
       <div class="sr-telemetry-grid">
         <div class="sr-telemetry-cell">
           <span class="sr-telemetry-label">監測看板數</span>
-          <strong class="sr-telemetry-value">27 板</strong>
-          <span class="sr-telemetry-sub">e-coupon + 雙北 26 地方板</span>
+          <strong class="sr-telemetry-value">36 板</strong>
+          <span class="sr-telemetry-sub">e-coupon + 7 縣市 35 地方板</span>
         </div>
         <div class="sr-telemetry-cell">
           <span class="sr-telemetry-label">${telemetrySecondTitle}</span>
@@ -251,16 +251,16 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
                 <span class="sr-route-badge">/ptt/trade/</span>
                 <span class="sr-live-pill">${tradePill}</span>
               </div>
-              <h3>PTT 雙北二手交易與換物</h3>
-              <p>同步台北 13 板與新北 13 個活躍地方板之買賣、以物易物與置底集中串，支援捷運站、行政區複選與 21 天跨板去重。</p>
+              <h3>PTT 地方板二手交易與換物</h3>
+              <p>同步北北基桃、台中、台南與高雄共 35 個地方板之買賣、以物易物與置底集中串，支援捷運站、行政區複選與 21 天跨板去重。</p>
               <div class="sr-ticker-list">
                 <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">台北市地方板</span>
-                  <span class="sr-ticker-val">13 板整合</span>
+                  <span class="sr-ticker-name">北北基桃地方板</span>
+                  <span class="sr-ticker-val">32 板整合</span>
                 </div>
                 <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">新北市地方板</span>
-                  <span class="sr-ticker-val">13 板整合</span>
+                  <span class="sr-ticker-name">中南高大板</span>
+                  <span class="sr-ticker-val">台中／台南／高雄</span>
                 </div>
                 <div class="sr-ticker-row">
                   <span class="sr-ticker-name">交易類型</span>
@@ -280,8 +280,8 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
                 <span class="sr-route-badge">/ptt/give/</span>
                 <span class="sr-live-pill">${givePill}</span>
               </div>
-              <h3>PTT 雙北免費贈送清單</h3>
-              <p>集中彙整雙北各地方板免費贈送與惜物出清文章及置底推文，自動過濾已贈出與失效貼文，快速鎖定附近自取好物。</p>
+              <h3>PTT 地方板免費贈送清單</h3>
+              <p>集中彙整全台 7 縣市地方板免費贈送與惜物出清文章及置底推文，自動過濾已贈出與失效貼文，快速鎖定附近自取好物。</p>
               <div class="sr-ticker-list">
                 <div class="sr-ticker-row">
                   <span class="sr-ticker-name">收錄來源</span>
@@ -312,9 +312,13 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
               <a class="sr-pill" href="/ptt/ticket/p/fm-points.html">全家 Fa 點匯率</a>
               <a class="sr-pill" href="/ptt/trade/taipei/">台北市二手交易</a>
               <a class="sr-pill" href="/ptt/trade/new-taipei/">新北市二手交易</a>
+              <a class="sr-pill" href="/ptt/trade/taoyuan/">桃園市二手交易</a>
+              <a class="sr-pill" href="/ptt/trade/taichung/">台中市二手交易</a>
+              <a class="sr-pill" href="/ptt/trade/tainan/">台南市二手交易</a>
+              <a class="sr-pill" href="/ptt/trade/kaohsiung/">高雄市二手交易</a>
               <a class="sr-pill" href="/ptt/trade/swap/">以物易物／換飲料</a>
               <a class="sr-pill" href="/ptt/trade/3c/">3C／影音二手</a>
-              <a class="sr-pill" href="/ptt/give/">雙北免費贈送</a>
+              <a class="sr-pill" href="/ptt/give/">全台免費贈送</a>
             </div>
           </div>
         </div>
