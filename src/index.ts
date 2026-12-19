@@ -344,8 +344,6 @@ app.get("/healthz", (c) => c.json({ ok: true, worker: "twdataradar-portal" }));
 
 app.get("/about", (c) => c.redirect("/about/", 301));
 app.get("/privacy", (c) => c.redirect("/privacy/", 301));
-app.get("/lang", (c) => c.redirect("/lang/", 301));
-app.get("/lang/en/toeic", (c) => c.redirect("/lang/en/toeic/", 301));
 
 app.get("/", (c) =>
   respondWithEdgeCache(c, async () => {
