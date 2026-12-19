@@ -17,7 +17,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261219b";
+const ASSET_VER = "20261219c";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
@@ -131,7 +131,7 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
         </a>
         <nav class="sr-nav" aria-label="主要導覽">
           <a href="/" class="sr-nav-link" aria-current="page">首頁</a>
-          <a href="/ptt/" class="sr-nav-link">PTT 聚合</a>
+          <a href="/ptt/" class="sr-nav-link">PTT 跨板資訊整合</a>
           <a href="/lang/" class="sr-nav-link">語言學習</a>
         </nav>
       </div>
@@ -167,14 +167,14 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
       <div class="sr-eyebrow">TW DATA RADAR · TAIWAN DATA &amp; PRACTICAL TOOLS</div>
       <h1 class="sr-hero-title">TW Data Radar｜台灣實用資料與線上工具平台</h1>
       <p class="sr-hero-sub">
-        整合台灣分散的公開資料與高效率日常工具，目前提供 PTT 跨板即時聚合與語言學習字表專區，並持續擴充更多實用垂直頻道。
+        整合台灣分散的公開資料與高效率日常工具，目前提供 PTT 跨板資訊整合與語言學習字表專區，並持續擴充更多實用垂直頻道。
       </p>
 
       <div class="sr-telemetry-grid">
         <div class="sr-telemetry-cell">
           <span class="sr-telemetry-label">已上線專區</span>
           <strong class="sr-telemetry-value">2 大分類</strong>
-          <span class="sr-telemetry-sub">PTT 聚合 / 語言學習</span>
+          <span class="sr-telemetry-sub">PTT 跨板資訊整合 / 語言學習</span>
         </div>
         <div class="sr-telemetry-cell">
           <span class="sr-telemetry-label">PTT 即時監測</span>
@@ -210,7 +210,7 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
                 <span class="sr-route-badge">/ptt/</span>
                 <span class="sr-live-pill">${pttCardPill}</span>
               </div>
-              <h3>PTT 跨板聚合專區</h3>
+              <h3>PTT 跨板資訊整合</h3>
               <p>整合 PTT e-coupon 電子票券行情與全台 7 縣市 35 個地方板二手買賣、以物易物及免費贈送清單，提供結構化拆單、MAD 離群值過濾與 21 天跨板去重。</p>
               <div class="sr-ticker-list">
                 <div class="sr-ticker-row">
@@ -228,7 +228,7 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
               </div>
             </div>
             <div class="sr-card-cta">
-              <span>進入 PTT 聚合專區</span>
+              <span>進入 PTT 跨板資訊整合</span>
               <span aria-hidden="true">→</span>
             </div>
           </a>
@@ -284,7 +284,7 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
           <div class="sr-editorial-col">
             <h3>3. 隱私優先與免登入原則</h3>
             <p>
-              全站無須註冊即可使用。PTT 聚合資料不搬運原文全文並自動遮蔽手機與 LINE ID；語言學習進度僅保存於您的裝置本機 <code>localStorage</code>。
+              全站無須註冊即可使用。PTT 跨板資訊整合資料不搬運原文全文並自動遮蔽手機與 LINE ID；語言學習進度僅保存於您的裝置本機 <code>localStorage</code>。
             </p>
           </div>
         </div>
@@ -300,7 +300,7 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
         <span>台灣實用資料與工具平台，專注公開資訊整理與高效率免費線上工具。</span>
       </div>
       <div class="sr-footer-right">
-        <a href="/ptt/">PTT 聚合</a>
+        <a href="/ptt/">PTT 跨板資訊整合</a>
         <a href="/lang/">語言學習</a>
         <a href="/about/">關於本站</a>
         <a href="/privacy/">隱私權政策</a>
