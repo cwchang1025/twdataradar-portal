@@ -1319,7 +1319,7 @@ const SHORTCUT_PRESETS = {
 let statusMap = loadJSON(LS_STATUS, {}); // { word: 1 (warn) | 2 (ok) }
 let notesMap  = loadJSON(LS_NOTES, {});  // { word: string }
 let defsMap   = loadJSON(LS_DEFS, {});   // { word: string }
-let dictCache = loadJSON(LS_DICT, {});   // { word: { ipa, meanings[] } }
+let dictCache = loadJSON(LS_DICT, {});   // { word: { ipa, meanings[], audios?: { us, uk, au, any } } }
 const dictInFlight = new Map();          // word -> Promise
 const dictMissSet = new Set();           // session-level 404 cache
 const DICT_CACHE_MAX = 2000;
@@ -1368,21 +1368,160 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-// TTS Speech
-function speakWord(word) {
+// Two-Tier Speech: Human MP3 (dictionaryapi.dev) -> Optimized Web Speech API
+let currentAudio = null;
+let speakSeq = 0;
+let cachedVoices = [];
+
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const list = window.speechSynthesis.getVoices();
+  if (list && list.length) cachedVoices = list;
+}
+
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+
+function stopCurrentSpeech() {
+  if (currentAudio) {
+    currentAudio.onerror = null;
+    currentAudio.onended = null;
+    try {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    } catch {}
+    currentAudio = null;
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function extractAudios(entries) {
+  const audios = { us: '', uk: '', au: '', any: '' };
+  if (!Array.isArray(entries)) return audios;
+  for (const entry of entries) {
+    const phonetics = entry && Array.isArray(entry.phonetics) ? entry.phonetics : [];
+    for (const p of phonetics) {
+      let url = p && typeof p.audio === 'string' ? p.audio.trim() : '';
+      if (!url) continue;
+      if (url.startsWith('//')) url = 'https:' + url;
+      const lower = url.toLowerCase();
+      if (!audios.any) audios.any = url;
+      if (!audios.us && (lower.includes('-us.mp3') || lower.includes('_us.mp3') || lower.includes('-us-'))) {
+        audios.us = url;
+      } else if (!audios.uk && (lower.includes('-uk.mp3') || lower.includes('-gb.mp3') || lower.includes('_uk.mp3'))) {
+        audios.uk = url;
+      } else if (!audios.au && (lower.includes('-au.mp3') || lower.includes('_au.mp3'))) {
+        audios.au = url;
+      }
+    }
+  }
+  return audios;
+}
+
+function pickAudioUrl(audios, lang) {
+  if (!audios || typeof audios !== 'object') return '';
+  if (lang === 'en-US') return audios.us || audios.any || '';
+  if (lang === 'en-GB') return audios.uk || audios.any || '';
+  if (lang === 'en-AU') return audios.au || audios.any || '';
+  return audios.any || audios.us || audios.uk || audios.au || '';
+}
+
+function pickBestVoice(voices, lang) {
+  if (!voices || !voices.length) return null;
+  const target = (lang || 'en-US').replace('_', '-').toLowerCase();
+  const exact = voices.filter(v => (v.lang || '').replace('_', '-').toLowerCase() === target);
+  const candidates = exact.length
+    ? exact
+    : voices.filter(v => {
+        const vl = (v.lang || '').replace('_', '-').toLowerCase();
+        return vl === 'en' || vl.startsWith('en-');
+      });
+  if (!candidates.length) return null;
+
+  const preferredKeywords = ['natural', 'google', 'online', 'samantha', 'daniel'];
+  let best = candidates[0];
+  let bestScore = -1;
+  for (const v of candidates) {
+    const name = (v.name || '').toLowerCase();
+    let score = 0;
+    for (let i = 0; i < preferredKeywords.length; i++) {
+      if (name.includes(preferredKeywords[i])) {
+        score = Math.max(score, (preferredKeywords.length - i) * 10);
+      }
+    }
+    if (v.default && score === 0) score = 1;
+    if (score > bestScore) {
+      bestScore = score;
+      best = v;
+    }
+  }
+  return best;
+}
+
+function speakTTS(word, lang, rate, mySeq) {
+  if (mySeq !== speakSeq) return;
   if (!('speechSynthesis' in window)) {
     showToast('目前瀏覽器不支援語音合成');
     return;
   }
-  window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(word);
-  const lang = document.getElementById('accentSelect').value;
   utter.lang = lang;
-  utter.rate = parseFloat(document.getElementById('rateSelect').value) || 1.0;
+  utter.rate = rate;
   const voices = window.speechSynthesis.getVoices();
-  const match = voices.find(v => v.lang === lang) || voices.find(v => v.lang.startsWith(lang.slice(0, 2)));
-  if (match) utter.voice = match;
+  const activeVoices = (voices && voices.length) ? voices : cachedVoices;
+  if (voices && voices.length) cachedVoices = voices;
+  const bestVoice = pickBestVoice(activeVoices, lang);
+  if (bestVoice) utter.voice = bestVoice;
   window.speechSynthesis.speak(utter);
+}
+
+async function speakWord(word) {
+  if (!word) return;
+  stopCurrentSpeech();
+  const mySeq = ++speakSeq;
+  const lang = document.getElementById('accentSelect').value;
+  const rate = parseFloat(document.getElementById('rateSelect').value) || 1.0;
+
+  let audios = null;
+  if (dictCache[word]) {
+    audios = dictCache[word].audios || null;
+  } else if (!dictMissSet.has(word)) {
+    const data = await fetchDict(word, false);
+    if (mySeq !== speakSeq) return;
+    audios = data && data.audios ? data.audios : null;
+  }
+
+  const audioUrl = pickAudioUrl(audios, lang);
+  if (audioUrl) {
+    const audio = new Audio(audioUrl);
+    audio.playbackRate = rate;
+    currentAudio = audio;
+    let fellBack = false;
+    const fallbackToTTS = () => {
+      if (fellBack) return;
+      fellBack = true;
+      if (currentAudio === audio) currentAudio = null;
+      if (mySeq !== speakSeq) return;
+      speakTTS(word, lang, rate, mySeq);
+    };
+    audio.onerror = fallbackToTTS;
+    audio.onended = () => {
+      if (currentAudio === audio) currentAudio = null;
+    };
+    try {
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(fallbackToTTS);
+    } catch {
+      fallbackToTTS();
+    }
+    return;
+  }
+
+  speakTTS(word, lang, rate, mySeq);
 }
 
 function getStatus(word) { return statusMap[word] || 0; }
@@ -1927,6 +2066,7 @@ async function fetchDict(word, force = false) {
       }
       const entry = r.data[0];
       const ipa = entry.phonetic || (entry.phonetics || []).find(p => p.text)?.text || '';
+      const audios = extractAudios(r.data);
       const meanings = (entry.meanings || []).slice(0, 3).map(m => ({
         pos: m.partOfSpeech,
         defs: (m.definitions || []).slice(0, 2).map(d => ({
@@ -1934,7 +2074,7 @@ async function fetchDict(word, force = false) {
           ex: d.example || ''
         }))
       }));
-      const parsed = { ipa, meanings };
+      const parsed = { ipa, meanings, audios };
       dictCache[word] = parsed;
       saveDictCache();
 
