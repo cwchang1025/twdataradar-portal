@@ -17,7 +17,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261215a";
+const ASSET_VER = "20261219a";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
@@ -145,6 +145,7 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
           <a href="/ptt/ticket/" class="sr-nav-link">電子票券</a>
           <a href="/ptt/give/" class="sr-nav-link">免費贈送</a>
           <a href="/ptt/trade/" class="sr-nav-link">二手交易</a>
+          <a href="/lang/en/toeic/" class="sr-nav-link">多益字表</a>
         </nav>
       </div>
 
@@ -304,10 +305,47 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
           </a>
         </div>
 
+        <div class="sr-section-head" style="margin-top: 24px;">
+          <h2 class="sr-section-title">語言學習工具</h2>
+          <span class="sr-section-meta mono">英語 / 日語持續擴充 (/lang/)</span>
+        </div>
+
+        <div class="sr-hub-grid">
+          <a href="/lang/en/toeic/" class="sr-hub-card">
+            <div>
+              <div class="sr-hub-card-top">
+                <span class="sr-route-badge">/lang/en/toeic/</span>
+                <span class="sr-live-pill">4,059 核心字 · 98.5% 覆蓋</span>
+              </div>
+              <h3>TSL + NGSL 1.2 多益核心字表雷達</h3>
+              <p>整合 TSL 1.2（1,250 字）與 NGSL 1.2（2,809 字）零重疊詞目，支援總表檢索、閃卡快刷、英美澳發音、自訂快捷鍵與 Anki CSV 匯出。</p>
+              <div class="sr-ticker-list">
+                <div class="sr-ticker-row">
+                  <span class="sr-ticker-name">收錄字表</span>
+                  <span class="sr-ticker-val">TSL 1.2 + NGSL 1.2</span>
+                </div>
+                <div class="sr-ticker-row">
+                  <span class="sr-ticker-name">學習模式</span>
+                  <span class="sr-ticker-val is-accent">總表檢索 / 閃卡快刷</span>
+                </div>
+                <div class="sr-ticker-row">
+                  <span class="sr-ticker-name">匯出整合</span>
+                  <span class="sr-ticker-val">Anki UTF-8 CSV / JSON</span>
+                </div>
+              </div>
+            </div>
+            <div class="sr-card-cta">
+              <span>進入多益核心字表</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+
         <div class="sr-quick-bar">
           <div class="sr-quick-left">
             <h3 class="sr-quick-title">熱門分類與區域快速入口</h3>
             <div class="sr-pill-row">
+              <a class="sr-pill" href="/lang/en/toeic/">多益核心 4,059 字</a>
               <a class="sr-pill" href="/ptt/ticket/p/fm-milk-936.html">全家林鳳營鮮奶</a>
               <a class="sr-pill" href="/ptt/ticket/p/fm-points.html">全家 Fa 點匯率</a>
               <a class="sr-pill" href="/ptt/trade/taipei/">台北市二手交易</a>
@@ -402,6 +440,7 @@ const app = new Hono<{ Bindings: Env }>();
 app.get("/healthz", (c) => c.json({ ok: true, worker: "twdataradar-portal" }));
 
 app.get("/about", (c) => c.redirect("/about/", 301));
+app.get("/lang/en/toeic", (c) => c.redirect("/lang/en/toeic/", 301));
 
 app.get("/", (c) =>
   respondWithEdgeCache(c, async () => {
