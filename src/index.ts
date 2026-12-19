@@ -17,7 +17,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261219a";
+const ASSET_VER = "20261219b";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
@@ -49,18 +49,12 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
 
   const totalLive =
     (tradeActive ?? 0) + (giveActive ?? 0) + (ticketActive ?? 0);
-  const ticketPill =
-    typeof ticketActive === "number" ? `目前 ${ticketActive} 筆販售中` : "30 分鐘同步";
-  const tradePill =
-    typeof tradeActive === "number" ? `架上 ${tradeActive} 件 · 7 縣市 35 板` : "7 縣市 35 板";
-  const givePill =
-    typeof giveActive === "number" ? `目前 ${giveActive} 件免費索取` : "免費索取";
+  const pttCardPill = hasStats
+    ? `架上 ${totalLive} 筆 · 36 看板`
+    : "36 看板 · 定時同步";
 
-  const telemetrySecondTitle = hasStats ? "即時上架物件數" : "標準票券專頁";
-  const telemetrySecondValue = hasStats ? `${totalLive} 筆` : "26 項";
-  const telemetrySecondSub = hasStats
-    ? `票券 ${ticketActive ?? 0} · 二手 ${tradeActive ?? 0} · 贈送 ${giveActive ?? 0}`
-    : "7 / 14 / 30 日價格趨勢與 MAD 均價";
+  const telemetrySecondValue = hasStats ? `${totalLive} 筆` : "36 看板";
+  const telemetrySecondSub = "e-coupon + 7 縣市 35 地方板";
 
   const statusText = stats?.lastTicketSyncLabel
     ? `系統正常 · ${escapeHtml(stats.lastTicketSyncLabel)}`
@@ -71,23 +65,23 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台灣資料雷達｜PTT 票券、二手與免費贈送｜TW Data Radar</title>
-  <meta name="description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、全台 7 縣市 35 個地方板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
+  <title>台灣資料雷達｜台灣實用資料與工具平台｜TW Data Radar</title>
+  <meta name="description" content="整合台灣公開資訊與實用線上工具。提供 PTT 票券行情與地方板買賣贈送聚合、語言學習核心字表等免費工具，專注結構化整理與高效率檢索體驗。" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="icon" type="image/svg+xml" href="/shared/favicon.svg" />
   <link rel="canonical" href="https://twdataradar.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="TW Data Radar" />
-  <meta property="og:title" content="台灣資料雷達｜PTT 票券、二手與免費贈送｜TW Data Radar" />
-  <meta property="og:description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、全台 7 縣市 35 個地方板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
+  <meta property="og:title" content="台灣資料雷達｜台灣實用資料與工具平台｜TW Data Radar" />
+  <meta property="og:description" content="整合台灣公開資訊與實用線上工具。提供 PTT 票券行情與地方板買賣贈送聚合、語言學習核心字表等免費工具，專注結構化整理與高效率檢索體驗。" />
   <meta property="og:url" content="https://twdataradar.com/" />
   <meta property="og:image" content="https://twdataradar.com/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="台灣資料雷達｜PTT 票券、二手與免費贈送｜TW Data Radar" />
-  <meta name="twitter:description" content="自動彙整台灣公開看板即時資訊。提供 PTT 電子票券行情、全台 7 縣市 35 個地方板二手買賣與免費贈送即時清單，免去跨板搜尋麻煩，一站快速查詢。" />
+  <meta name="twitter:title" content="台灣資料雷達｜台灣實用資料與工具平台｜TW Data Radar" />
+  <meta name="twitter:description" content="整合台灣公開資訊與實用線上工具。提供 PTT 票券行情與地方板買賣贈送聚合、語言學習核心字表等免費工具，專注結構化整理與高效率檢索體驗。" />
   <meta name="twitter:image" content="https://twdataradar.com/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -119,11 +113,6 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
         "inLanguage": "zh-Hant",
         "publisher": {
           "@id": "https://twdataradar.com/#organization"
-        },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://twdataradar.com/ptt/ticket/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
         }
       }
     ]
@@ -142,10 +131,8 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
         </a>
         <nav class="sr-nav" aria-label="主要導覽">
           <a href="/" class="sr-nav-link" aria-current="page">首頁</a>
-          <a href="/ptt/ticket/" class="sr-nav-link">電子票券</a>
-          <a href="/ptt/give/" class="sr-nav-link">免費贈送</a>
-          <a href="/ptt/trade/" class="sr-nav-link">二手交易</a>
-          <a href="/lang/en/toeic/" class="sr-nav-link">多益字表</a>
+          <a href="/ptt/" class="sr-nav-link">PTT 聚合</a>
+          <a href="/lang/" class="sr-nav-link">語言學習</a>
         </nav>
       </div>
 
@@ -175,214 +162,129 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
     </div>
   </header>
 
-  <section class="sr-hero-band" aria-label="網站簡介與監測指標">
+  <section class="sr-hero-band" aria-label="網站簡介與平台指標">
     <div class="sr-container">
-      <div class="sr-eyebrow">TW DATA RADAR · TAIWAN PUBLIC DATA AGGREGATOR</div>
-      <h1 class="sr-hero-title">TW Data Radar｜台灣公開情報即時聚合與行情雷達</h1>
+      <div class="sr-eyebrow">TW DATA RADAR · TAIWAN DATA &amp; PRACTICAL TOOLS</div>
+      <h1 class="sr-hero-title">TW Data Radar｜台灣實用資料與線上工具平台</h1>
       <p class="sr-hero-sub">
-        自動彙整 PTT 公開看板之電子票券行情、全台 7 縣市地方板二手買賣與免費贈送情報，提供即時篩選、跨板去重與歷史價格趨勢查詢。
+        整合台灣分散的公開資料與高效率日常工具，目前提供 PTT 跨板即時聚合與語言學習字表專區，並持續擴充更多實用垂直頻道。
       </p>
 
       <div class="sr-telemetry-grid">
         <div class="sr-telemetry-cell">
-          <span class="sr-telemetry-label">監測看板數</span>
-          <strong class="sr-telemetry-value">36 板</strong>
-          <span class="sr-telemetry-sub">e-coupon + 7 縣市 35 地方板</span>
+          <span class="sr-telemetry-label">已上線專區</span>
+          <strong class="sr-telemetry-value">2 大分類</strong>
+          <span class="sr-telemetry-sub">PTT 聚合 / 語言學習</span>
         </div>
         <div class="sr-telemetry-cell">
-          <span class="sr-telemetry-label">${telemetrySecondTitle}</span>
+          <span class="sr-telemetry-label">PTT 即時監測</span>
           <strong class="sr-telemetry-value">${telemetrySecondValue}</strong>
           <span class="sr-telemetry-sub">${telemetrySecondSub}</span>
         </div>
         <div class="sr-telemetry-cell">
-          <span class="sr-telemetry-label">資料更新頻率</span>
-          <strong class="sr-telemetry-value">30–60 分</strong>
-          <span class="sr-telemetry-sub">自動化排程同步最新貼文</span>
+          <span class="sr-telemetry-label">語言學習字庫</span>
+          <strong class="sr-telemetry-value">4,059 字</strong>
+          <span class="sr-telemetry-sub">TSL + NGSL 1.2 核心字表</span>
         </div>
         <div class="sr-telemetry-cell">
-          <span class="sr-telemetry-label">隱私與去重</span>
-          <strong class="sr-telemetry-value">100% 遮蔽</strong>
-          <span class="sr-telemetry-sub">21 天跨板去重 · 隱藏手機與 LINE</span>
+          <span class="sr-telemetry-label">隱私與使用門檻</span>
+          <strong class="sr-telemetry-value">免登入使用</strong>
+          <span class="sr-telemetry-sub">個資遮蔽 · 學習進度存本機</span>
         </div>
       </div>
     </div>
   </section>
 
   <main>
-    <section id="tools" class="sr-main-band" aria-label="核心情報工具">
+    <section id="tools" class="sr-main-band" aria-label="專區分類入口">
       <div class="sr-container">
         <div class="sr-section-head">
-          <h2 class="sr-section-title">探索即時情報工具</h2>
-          <a href="/ptt/" class="sr-section-meta mono">PTT 聚合專區 (/ptt/) →</a>
+          <h2 class="sr-section-title">選擇專區分類</h2>
+          <span class="sr-section-meta mono">持續擴充更多實用工具</span>
         </div>
 
-        <div class="sr-hub-grid">
-          <a href="/ptt/ticket/" class="sr-hub-card">
+        <div class="sr-hub-grid is-two-col">
+          <a href="/ptt/" class="sr-hub-card">
             <div>
               <div class="sr-hub-card-top">
-                <span class="sr-route-badge">/ptt/ticket/</span>
-                <span class="sr-live-pill">${ticketPill}</span>
+                <span class="sr-route-badge">/ptt/</span>
+                <span class="sr-live-pill">${pttCardPill}</span>
               </div>
-              <h3>PTT 電子票券行情追蹤器</h3>
-              <p>即時彙整 e-coupon 板電子票券與點數交易，支援單價、折數與全家 Fa 點匯率換算，內建 MAD 離群值過濾與 7/14/30 日走勢。</p>
+              <h3>PTT 跨板聚合專區</h3>
+              <p>整合 PTT e-coupon 電子票券行情與全台 7 縣市 35 個地方板二手買賣、以物易物及免費贈送清單，提供結構化拆單、MAD 離群值過濾與 21 天跨板去重。</p>
               <div class="sr-ticker-list">
                 <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">多單位計價</span>
-                  <span class="sr-ticker-val is-accent">元 / 折數 / 1:XXX</span>
+                  <span class="sr-ticker-name">收錄範圍</span>
+                  <span class="sr-ticker-val is-accent">電子票券 / 免費贈送 / 二手換物</span>
                 </div>
                 <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">歷史價格曲線</span>
-                  <span class="sr-ticker-val">7 / 14 / 30 日</span>
+                  <span class="sr-ticker-name">涵蓋看板</span>
+                  <span class="sr-ticker-val">e-coupon + 7 縣市 35 地方板</span>
                 </div>
                 <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">標準票券專頁</span>
-                  <span class="sr-ticker-val">26 項即時行情</span>
+                  <span class="sr-ticker-name">更新頻率</span>
+                  <span class="sr-ticker-val">每 30–60 分鐘自動同步</span>
                 </div>
               </div>
             </div>
             <div class="sr-card-cta">
-              <span>進入電子票券行情</span>
+              <span>進入 PTT 聚合專區</span>
               <span aria-hidden="true">→</span>
             </div>
           </a>
 
-          <a href="/ptt/trade/" class="sr-hub-card">
+          <a href="/lang/" class="sr-hub-card">
             <div>
               <div class="sr-hub-card-top">
-                <span class="sr-route-badge">/ptt/trade/</span>
-                <span class="sr-live-pill">${tradePill}</span>
+                <span class="sr-route-badge">/lang/</span>
+                <span class="sr-live-pill">免費免登入 · 本機儲存</span>
               </div>
-              <h3>PTT 地方板二手交易與換物</h3>
-              <p>同步北北基桃、台中、台南與高雄共 35 個地方板之買賣、以物易物與置底集中串，支援捷運站、行政區複選與 21 天跨板去重。</p>
+              <h3>語言學習工具專區</h3>
+              <p>提供結構化核心單字整理與高效率自學工具，目前收錄英語檢定核心字表、閃卡快刷、語音發音與 Anki 匯出功能，未來將持續擴充日語等更多語種。</p>
               <div class="sr-ticker-list">
                 <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">北北基桃地方板</span>
-                  <span class="sr-ticker-val">32 板整合</span>
+                  <span class="sr-ticker-name">目前語種</span>
+                  <span class="sr-ticker-val">英語（日語規劃中）</span>
                 </div>
                 <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">中南高大板</span>
-                  <span class="sr-ticker-val">台中／台南／高雄</span>
+                  <span class="sr-ticker-name">核心功能</span>
+                  <span class="sr-ticker-val is-accent">總表檢索 / 閃卡快刷 / 發音</span>
                 </div>
                 <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">交易類型</span>
-                  <span class="sr-ticker-val is-swap">二手出售 / 以物易物</span>
+                  <span class="sr-ticker-name">資料保存</span>
+                  <span class="sr-ticker-val">瀏覽器本機 localStorage</span>
                 </div>
               </div>
             </div>
             <div class="sr-card-cta">
-              <span>瀏覽二手交易列表</span>
+              <span>進入語言學習專區</span>
               <span aria-hidden="true">→</span>
             </div>
           </a>
-
-          <a href="/ptt/give/" class="sr-hub-card">
-            <div>
-              <div class="sr-hub-card-top">
-                <span class="sr-route-badge">/ptt/give/</span>
-                <span class="sr-live-pill">${givePill}</span>
-              </div>
-              <h3>PTT 地方板免費贈送清單</h3>
-              <p>集中彙整全台 7 縣市地方板免費贈送與惜物出清文章及置底推文，自動過濾已贈出與失效貼文，快速鎖定附近自取好物。</p>
-              <div class="sr-ticker-list">
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">收錄來源</span>
-                  <span class="sr-ticker-val">獨立文章 + 置底推文</span>
-                </div>
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">面交定位</span>
-                  <span class="sr-ticker-val">行政區 · 捷運站 · 地標</span>
-                </div>
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">狀態追蹤</span>
-                  <span class="sr-ticker-val is-accent">自動隱藏已贈出</span>
-                </div>
-              </div>
-            </div>
-            <div class="sr-card-cta">
-              <span>查看免費贈送清單</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="sr-section-head" style="margin-top: 24px;">
-          <h2 class="sr-section-title">語言學習工具</h2>
-          <span class="sr-section-meta mono">英語 / 日語持續擴充 (/lang/)</span>
-        </div>
-
-        <div class="sr-hub-grid">
-          <a href="/lang/en/toeic/" class="sr-hub-card">
-            <div>
-              <div class="sr-hub-card-top">
-                <span class="sr-route-badge">/lang/en/toeic/</span>
-                <span class="sr-live-pill">4,059 核心字 · 98.5% 覆蓋</span>
-              </div>
-              <h3>TSL + NGSL 1.2 多益核心字表雷達</h3>
-              <p>整合 TSL 1.2（1,250 字）與 NGSL 1.2（2,809 字）零重疊詞目，支援總表檢索、閃卡快刷、英美澳發音、自訂快捷鍵與 Anki CSV 匯出。</p>
-              <div class="sr-ticker-list">
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">收錄字表</span>
-                  <span class="sr-ticker-val">TSL 1.2 + NGSL 1.2</span>
-                </div>
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">學習模式</span>
-                  <span class="sr-ticker-val is-accent">總表檢索 / 閃卡快刷</span>
-                </div>
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">匯出整合</span>
-                  <span class="sr-ticker-val">Anki UTF-8 CSV / JSON</span>
-                </div>
-              </div>
-            </div>
-            <div class="sr-card-cta">
-              <span>進入多益核心字表</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="sr-quick-bar">
-          <div class="sr-quick-left">
-            <h3 class="sr-quick-title">熱門分類與區域快速入口</h3>
-            <div class="sr-pill-row">
-              <a class="sr-pill" href="/lang/en/toeic/">多益核心 4,059 字</a>
-              <a class="sr-pill" href="/ptt/ticket/p/fm-milk-936.html">全家林鳳營鮮奶</a>
-              <a class="sr-pill" href="/ptt/ticket/p/fm-points.html">全家 Fa 點匯率</a>
-              <a class="sr-pill" href="/ptt/trade/taipei/">台北市二手交易</a>
-              <a class="sr-pill" href="/ptt/trade/new-taipei/">新北市二手交易</a>
-              <a class="sr-pill" href="/ptt/trade/taoyuan/">桃園市二手交易</a>
-              <a class="sr-pill" href="/ptt/trade/taichung/">台中市二手交易</a>
-              <a class="sr-pill" href="/ptt/trade/tainan/">台南市二手交易</a>
-              <a class="sr-pill" href="/ptt/trade/kaohsiung/">高雄市二手交易</a>
-              <a class="sr-pill" href="/ptt/trade/swap/">以物易物／換飲料</a>
-              <a class="sr-pill" href="/ptt/trade/3c/">3C／影音二手</a>
-              <a class="sr-pill" href="/ptt/give/">全台免費贈送</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="sr-editorial-band" aria-label="資料更新機制與隱私說明">
+    <section class="sr-editorial-band" aria-label="平台設計原則與隱私說明">
       <div class="sr-container">
-        <h2 class="sr-section-title">資料更新機制、去重邏輯與收錄範圍</h2>
+        <h2 class="sr-section-title">平台設計原則與隱私保護</h2>
         <div class="sr-editorial-grid">
           <div class="sr-editorial-col">
-            <h3>1. 自動化排程與結構化解析</h3>
+            <h3>1. 垂直獨立的專注體驗</h3>
             <p>
-              每 30 至 60 分鐘透過自動化排程抓取公開看板文章與置底推文，並透過結構化解析拆分「一文多賣」品項、多單位定價、效期與面交地點。
+              每個垂直領域皆擁有獨立的導覽與資訊架構，避免跨主題資訊互相干擾，讓您在查詢情報或學習單字時都能維持專注高效率。
             </p>
           </div>
           <div class="sr-editorial-col">
-            <h3>2. 行情去噪與 21 天跨板去重</h3>
+            <h3>2. 結構化整理與高效率檢索</h3>
             <p>
-              票券行情採用 7 日滾動中位數與 MAD 演算法排除異常極端值與即期綁售；地方板物件採 21 天跨板合併去重，並標記橫跨多板之高頻賣家供過濾。
+              無論是自動化排程解析公開看板與離群值過濾，或是整理開放語料庫與互動閃卡，核心目標皆是將分散資訊轉化為立即可用的工具。
             </p>
           </div>
           <div class="sr-editorial-col">
-            <h3>3. 個資保護與站內信導流</h3>
+            <h3>3. 隱私優先與免登入原則</h3>
             <p>
-              本站不搬運原始文章全文，並在匯出公開資料前自動遮蔽手機號碼、LINE ID 與帳號資訊；所有實際洽談一律透過原文直連返回 PTT 站內信。
+              全站無須註冊即可使用。PTT 聚合資料不搬運原文全文並自動遮蔽手機與 LINE ID；語言學習進度僅保存於您的裝置本機 <code>localStorage</code>。
             </p>
           </div>
         </div>
@@ -395,12 +297,13 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
       <div class="sr-footer-left">
         <strong>© 2026 TW Data Radar</strong>
         <span aria-hidden="true">·</span>
-        <span>台灣公開情報即時聚合站，僅提供資訊索引，不介入任何實際交易。</span>
+        <span>台灣實用資料與工具平台，專注公開資訊整理與高效率免費線上工具。</span>
       </div>
       <div class="sr-footer-right">
-        <a href="/ptt/">PTT 總覽</a>
+        <a href="/ptt/">PTT 聚合</a>
+        <a href="/lang/">語言學習</a>
         <a href="/about/">關於本站</a>
-        <a href="/ptt/ticket/privacy.html">隱私權政策</a>
+        <a href="/privacy/">隱私權政策</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
       </div>
@@ -440,6 +343,8 @@ const app = new Hono<{ Bindings: Env }>();
 app.get("/healthz", (c) => c.json({ ok: true, worker: "twdataradar-portal" }));
 
 app.get("/about", (c) => c.redirect("/about/", 301));
+app.get("/privacy", (c) => c.redirect("/privacy/", 301));
+app.get("/lang", (c) => c.redirect("/lang/", 301));
 app.get("/lang/en/toeic", (c) => c.redirect("/lang/en/toeic/", 301));
 
 app.get("/", (c) =>

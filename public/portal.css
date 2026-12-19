@@ -576,6 +576,10 @@ body.modal-open {
   gap: 16px;
 }
 
+.sr-hub-grid.is-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .sr-hub-card {
   display: flex;
   flex-direction: column;
@@ -913,6 +917,7 @@ body.modal-open {
   }
 
   .sr-hub-grid,
+  .sr-hub-grid.is-two-col,
   .sr-editorial-grid {
     grid-template-columns: 1fr;
   }
