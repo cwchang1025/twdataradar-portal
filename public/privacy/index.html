@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/portal.css?v=20261221a" />
+  <link rel="stylesheet" href="/portal.css?v=20261221b" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,7 +77,7 @@
 </head>
 <body>
   <main class="container">
-    <section class="hero reveal">
+    <section class="hero">
       <div class="top-meta">
         <nav class="breadcrumb" aria-label="麵包屑導覽">
           <a href="/" class="brand">
@@ -94,116 +94,83 @@
         </nav>
 
         <div class="top-actions">
-          <a class="nav-pill" href="/ptt/">PTT 整合</a>
-          <a class="nav-pill" href="/lang/">語言學習</a>
-          <a class="nav-pill" href="/about/">關於本站</a>
-          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切換深淺色模式" title="切換深淺色模式">◐</button>
+          <a href="/" class="nav-pill">總入口</a>
+          <a href="/about/" class="nav-pill">關於本站</a>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切換深淺色模式">◐</button>
         </div>
       </div>
 
       <h1>隱私權政策</h1>
-      <p class="hero-sub">用白話說明本站怎麼處理瀏覽紀錄、本機設定與第三方服務，適用於 twdataradar.com 全站。</p>
-      <div class="hero-meta mono num">
-        <span class="meta-chip">最後更新：2026-12-21</span>
-        <span class="meta-chip">範圍：/ · /ptt/* · /lang/*</span>
-      </div>
+      <p class="hero-sub">最後更新：2026 年 12 月 19 日｜適用於 twdataradar.com 全站。</p>
     </section>
 
-    <section class="doc-section reveal delay-1" aria-label="隱私權政策內容">
-      <div class="section-head">
-        <div class="section-label">政策條款</div>
-        <span class="section-label mono">05 SECTIONS</span>
+    <div class="grid-frame">
+      <span class="crosshair ch-tl" aria-hidden="true">+</span>
+      <span class="crosshair ch-tr" aria-hidden="true">+</span>
+      <span class="crosshair ch-bl" aria-hidden="true">+</span>
+      <span class="crosshair ch-br" aria-hidden="true">+</span>
+
+      <div class="stack">
+        <section class="card">
+          <h2>一、適用範圍與個資原則</h2>
+          <p>
+            本政策適用於 <strong>TW Data Radar</strong>（<code>https://twdataradar.com/</code>）旗下所有頁面與工具，包含 <code>/ptt/*</code>、<code>/lang/*</code> 與後續新增專區。
+          </p>
+          <ul>
+            <li><strong>免註冊使用：</strong>瀏覽與工具皆不需登入，也不會主動索取姓名、電話、地址或金融帳號。</li>
+            <li><strong>來信處理：</strong>若寄信至 <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>，僅用於回覆或處理資料修正／移除，不會轉售或移作他用。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>二、本機儲存（localStorage）</h2>
+          <ul>
+            <li><strong>顯示偏好：</strong>記住深淺色主題與部分介面展開狀態，讓跨頁切換一致。</li>
+            <li><strong>語言學習工具：</strong>熟練度、待複習、發音與快捷鍵設定只留在你的裝置瀏覽器，不會上傳伺服器；清掉瀏覽器資料會一併重置，建議定期匯出備份。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>三、PTT 公開資料與遮蔽</h2>
+          <ul>
+            <li>不搬運原文全文，也不顯示電話、LINE ID、Email 或匯款帳號等聯絡資訊。</li>
+            <li>僅整理品項摘要、價格、效期、面交區與導回 PTT 原文的連結，洽談請回原板站內信。</li>
+            <li>若為原發文者希望修正或移除特定索引，請附網址來信 <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>四、Cookie、分析、AdSense 與聯盟行銷</h2>
+          <ul>
+            <li><strong>Google AdSense：</strong>Google 與第三方供應商可能使用 Cookie 依造訪紀錄放送廣告；可至 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 廣告設定</a> 管理或停用個人化廣告。</li>
+            <li><strong>託管與流量：</strong>網站託管於 Cloudflare（Workers / R2）並搭配輕量流量分析，基礎設施層可能記錄標準連線資訊。</li>
+            <li><strong>聯盟行銷：</strong>部分外部票券或優惠連結可能帶有導購追蹤，成交後可能產生分潤，不會增加你的購買價格。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>五、外部連結、修訂與聯絡</h2>
+          <p>
+            離開本站前往第三方網站時，請依該站隱私與交易規範為準。政策若有調整會直接更新於本頁。
+          </p>
+          <p>
+            聯絡信箱：<a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
+          </p>
+        </section>
       </div>
+    </div>
 
-      <div class="grid-frame">
-        <span class="crosshair ch-tl mono" aria-hidden="true">+</span>
-        <span class="crosshair ch-tr mono" aria-hidden="true">+</span>
-        <span class="crosshair ch-bl mono" aria-hidden="true">+</span>
-        <span class="crosshair ch-br mono" aria-hidden="true">+</span>
-
-        <div class="doc-stack">
-          <article class="doc-card">
-            <div class="card-top-index mono">
-              <span>01 / SCOPE</span>
-              <span>NO LOGIN</span>
-            </div>
-            <h2>免註冊，不主動收集個資</h2>
-            <p>這份說明適用於 TW Data Radar（<code>twdataradar.com</code>）全站，包含總入口、PTT 跨板資訊整合（<code>/ptt/*</code>）、語言學習工具（<code>/lang/*</code>），以及之後新增的頁面。</p>
-            <ul class="doc-list">
-              <li><strong>不用帳號：</strong>本站工具全部免費、免登入，不會向你要姓名、電話、地址或銀行帳號。</li>
-              <li><strong>主動來信：</strong>如果你寄信到 <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>，我們只會用你的聯絡方式回覆問題或處理移除需求，不會拿去別的地方，也不會賣給第三方。</li>
-            </ul>
-          </article>
-
-          <article class="doc-card">
-            <div class="card-top-index mono">
-              <span>02 / LOCAL STORAGE</span>
-              <span>ON DEVICE</span>
-            </div>
-            <h2>瀏覽器本機儲存（localStorage）</h2>
-            <p>沒有登入系統，但有些偏好總得記在你的裝置上。這些資料只留在你自己的瀏覽器裡：</p>
-            <ul class="doc-list">
-              <li><strong>跨頁外觀偏好：</strong>記住你選的是淺色還是深色模式，以及篩選面板的收合狀態，切換不同專區時不會突然閃回另一種顏色。</li>
-              <li><strong>語言學習紀錄（<code>/lang/*</code>）：</strong>單字熟練度、待複習清單、發音腔調與快捷鍵設定，都只存在瀏覽器 <code>localStorage</code>，不會上傳到伺服器。如果清掉瀏覽器資料，進度會一起重置，建議偶爾用工具裡的匯出功能留一份備份。</li>
-            </ul>
-          </article>
-
-          <article class="doc-card">
-            <div class="card-top-index mono">
-              <span>03 / PTT PRIVACY</span>
-              <span>REDACTED</span>
-            </div>
-            <h2>PTT 公開資訊整理與個資遮蔽（/ptt/*）</h2>
-            <p><code>/ptt/</code> 的票券行情和地方板買賣／贈送清單，整理自 PTT 公開網頁（<code>e-coupon</code> 與全台各縣市地方板），原則很簡單：</p>
-            <ul class="doc-list">
-              <li><strong>不搬運原文全文：</strong>對外公開的頁面與資料檔不轉載整篇貼文，也不顯示手機號碼、LINE ID、電子郵件或轉帳帳號等聯絡資訊。</li>
-              <li><strong>只留結構化重點：</strong>僅保留品項摘要、價格／折數、數量、效期、面交區域、歷史統計與原文章連結。想聯繫賣家或贈送者，請直接回到 PTT 站內信。</li>
-              <li><strong>移除或修正：</strong>如果你是原發文者，希望拿掉或修正某一筆索引，請寄信到 <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a> 並附上文章網址，我們會儘快處理。</li>
-            </ul>
-          </article>
-
-          <article class="doc-card">
-            <div class="card-top-index mono">
-              <span>04 / COOKIES &amp; ADS</span>
-              <span>DISCLOSURE</span>
-            </div>
-            <h2>Cookie、流量統計、AdSense 與聯盟行銷</h2>
-            <p>為了支撐主機、自動排程和後續開發，本站會使用或保留以下第三方服務：</p>
-            <ul class="doc-list">
-              <li><strong>Google AdSense 與廣告 Cookie：</strong>Google 等第三方廣告商可能會使用 Cookie，依照你先前造訪本站或其他網站的紀錄顯示廣告。</li>
-              <li><strong>管理或關閉個人化廣告：</strong>你可以隨時到 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 廣告設定</a> 調整或停用個人化廣告，也可以在瀏覽器設定中管理、封鎖 Cookie。</li>
-              <li><strong>主機與輕量流量分析：</strong>本站託管於 Cloudflare（Workers / R2），並搭配輕量統計工具了解頁面載入與使用狀況。基礎設施層可能依標準流程記錄 IP 位址、瀏覽器類型與存取時間，細節以各服務商的隱私權政策為準。</li>
-              <li><strong>聯盟行銷連結：</strong>部分票券或優惠導購連結可能帶有聯盟追蹤（Affiliate Links）。若你透過連結完成購買，合作平台會用 Cookie 記錄來源並提供本站微薄分潤，不會增加你的購買價格。</li>
-            </ul>
-          </article>
-
-          <article class="doc-card">
-            <div class="card-top-index mono">
-              <span>05 / EXTERNAL &amp; UPDATES</span>
-              <span>CONTACT</span>
-            </div>
-            <h2>外部連結、政策更新與聯絡方式</h2>
-            <p>站內部分連結會連到 PTT 網頁版或其他第三方網站。離開本站後，對方的隱私與交易規範不在這份政策範圍內，建議自行留意目標網站的說明。</p>
-            <p>如果之後新增工具或配合法規調整內容，我們會直接更新在這個頁面（<code>https://twdataradar.com/privacy/</code>）並改寫頂部的更新日期。有任何問題，歡迎直接寫信聯絡：</p>
-            <div class="contact-row">
-              <a class="contact-chip mono" href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <footer class="reveal delay-2">
+    <footer>
       <span>© 2026 TW Data Radar</span>
-      <nav class="footer-links" aria-label="頁尾導覽">
+      <div class="footer-links">
         <a href="/">總入口</a>
         <a href="/about/">關於本站</a>
         <a href="/privacy/" aria-current="page">隱私權政策</a>
-      </nav>
+      </div>
     </footer>
   </main>
 
-  <script src="/portal-theme.js?v=20261221a" defer></script>
-  <script src="/shared/analytics.js?v=20261221a" defer></script>
+  <script src="/portal-theme.js?v=20261221b" defer></script>
+  <script src="/shared/analytics.js?v=20261221b" defer></script>
 </body>
 </html>
