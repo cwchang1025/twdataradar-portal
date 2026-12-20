@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://twdataradar.com/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://twdataradar.com/about/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://twdataradar.com/privacy/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://twdataradar.com/sitemap-pages.xml</loc>
+    <lastmod>2026-12-21</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://twdataradar.com/ptt/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://twdataradar.com/ptt/ticket/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://twdataradar.com/lang/sitemap.xml</loc>
+  </sitemap>
+</sitemapindex>

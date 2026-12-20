@@ -710,6 +710,38 @@ summary:focus-visible {
   border-radius: 4px;
 }
 
+/* 首頁原創介紹 */
+.site-intro {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--btn-shadow);
+}
+
+.site-intro h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.site-intro p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.site-intro p + p {
+  margin-top: 8px;
+}
+
+.site-intro a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
 /* Footer */
 footer {
   margin-top: 36px;
