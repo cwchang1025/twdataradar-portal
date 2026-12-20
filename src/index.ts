@@ -389,6 +389,17 @@ app.get("/healthz", (c) => c.json({ ok: true, worker: "twdataradar-portal" }));
 app.get("/about", (c) => c.redirect("/about/", 301));
 app.get("/privacy", (c) => c.redirect("/privacy/", 301));
 
+// Legacy URLs from the pre-restructure site. These were indexed by Google
+// (see Search Console, Dec 2026) and must 301 to their modern equivalents
+// instead of 404ing, so ranking signals consolidate on the new pages.
+app.get("/p/jlpt-study-guide", (c) => c.redirect("/lang/ja/jlpt/", 301));
+app.get("/p/ticket-*", (c) => c.redirect("/ptt/ticket/", 301));
+app.get("/p/*", (c) => c.redirect("/", 301));
+app.get("/ticket-price", (c) => c.redirect("/ptt/ticket/", 301));
+app.get("/ticket-price/", (c) => c.redirect("/ptt/ticket/", 301));
+app.get("/sitemap-ptt.xml", (c) => c.redirect("/ptt/sitemap.xml", 301));
+app.get("/sitemap-ticket.xml", (c) => c.redirect("/ptt/ticket/sitemap.xml", 301));
+
 app.get("/", (c) =>
   respondWithEdgeCache(c, async () => {
     const [stats, lang] = await Promise.all([
