@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEYS = ["twdr_theme", "taipei_market_theme", "ecoupon_theme"];
+  const STORAGE_KEYS = ["twdr_theme", "taipei_market_theme", "ecoupon_theme", "tsl12_theme_v1"];
   const LANG_CONFIGS = [
     { key: "tsl12_status_v1", max: 10067 },
     { key: "jlpt_status_v1", max: 7811 },
@@ -51,6 +51,26 @@
   if (themeBtn) {
     themeBtn.addEventListener("click", toggleTheme);
   }
+
+  window.addEventListener("storage", (e) => {
+    if (!e.key || STORAGE_KEYS.indexOf(e.key) !== -1) {
+      const next = getSavedTheme();
+      if (next) applyTheme(next, false);
+      else if (window.matchMedia) {
+        applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", false);
+      }
+    }
+  });
+
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      const next = getSavedTheme();
+      if (next) applyTheme(next, false);
+      else if (window.matchMedia) {
+        applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", false);
+      }
+    }
+  });
 
   // 2. 唯讀四語系本機熟練字數（若 > 0 則顯示低調膠囊）
   (function initLangProgressBadge() {

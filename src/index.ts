@@ -17,7 +17,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261220a";
+const ASSET_VER = "20261221a";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
@@ -94,13 +94,18 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     (function () {
-      try {
-        var saved = localStorage.getItem("twdr_theme") || localStorage.getItem("taipei_market_theme") || localStorage.getItem("ecoupon_theme");
-        var mode = saved === "dark" || saved === "light"
-          ? saved
-          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", mode);
-      } catch (e) {}
+      var keys = ["twdr_theme", "taipei_market_theme", "ecoupon_theme", "tsl12_theme_v1"];
+      var saved = null;
+      for (var i = 0; i < keys.length; i++) {
+        try {
+          var v = localStorage.getItem(keys[i]);
+          if (v === "dark" || v === "light") { saved = v; break; }
+        } catch (e) {}
+      }
+      var dark = saved
+        ? saved === "dark"
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     })();
   </script>
   <link rel="stylesheet" href="/portal-home.css?v=${ASSET_VER}" />

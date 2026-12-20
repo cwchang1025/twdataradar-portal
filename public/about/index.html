@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,18 +21,26 @@
   <meta name="twitter:title" content="關於本站｜台灣實用資料與工具平台｜TW Data Radar" />
   <meta name="twitter:description" content="了解 TW Data Radar 台灣資料雷達的平台定位，涵蓋 PTT 跨板公開情報聚合、語言學習核心字表工具與未來擴充方向，以及隱私保護原則與聯絡方式。" />
   <meta name="twitter:image" content="https://twdataradar.com/og-cover.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     (function () {
-      try {
-        var saved = localStorage.getItem("twdr_theme") || localStorage.getItem("taipei_market_theme") || localStorage.getItem("ecoupon_theme");
-        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
-      } catch (e) {}
+      var keys = ["twdr_theme", "taipei_market_theme", "ecoupon_theme", "tsl12_theme_v1"];
+      var saved = null;
+      for (var i = 0; i < keys.length; i++) {
+        try {
+          var v = localStorage.getItem(keys[i]);
+          if (v === "dark" || v === "light") { saved = v; break; }
+        } catch (e) {}
+      }
+      var dark = saved
+        ? saved === "dark"
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     })();
   </script>
-  <link rel="stylesheet" href="/portal.css?v=20261219c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portal.css?v=20261221a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,107 +76,154 @@
      crossorigin="anonymous"></script>
 </head>
 <body>
-  <header class="sr-topbar">
-    <div class="sr-container sr-topbar-inner">
-      <div class="sr-topbar-left">
-        <a href="/" class="sr-brand">
-          <span class="sr-brand-dot" aria-hidden="true"></span>
-          <span>TW Data Radar</span>
-        </a>
-        <nav class="sr-nav" aria-label="主要導覽">
-          <a href="/" class="sr-nav-link">首頁</a>
-          <a href="/ptt/" class="sr-nav-link">PTT 跨板資訊整合</a>
-          <a href="/lang/" class="sr-nav-link">語言學習</a>
+  <main class="container">
+    <section class="hero reveal">
+      <div class="top-meta">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="/" class="brand">
+            <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" opacity="0.28" />
+              <circle cx="12" cy="12" r="5" opacity="0.55" />
+              <line x1="12" y1="12" x2="18.7" y2="5.3" />
+              <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+            </svg>
+            <span>TW Data Radar</span>
+          </a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="current" aria-current="page">關於本站</span>
         </nav>
+
+        <div class="top-actions">
+          <a class="nav-pill" href="/ptt/">PTT 整合</a>
+          <a class="nav-pill" href="/lang/">語言學習</a>
+          <a class="nav-pill" href="/privacy/">隱私權政策</a>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切換深淺色模式" title="切換深淺色模式">◐</button>
+        </div>
       </div>
 
-      <div class="sr-topbar-right">
-        <a href="/about/" class="sr-topbar-link" aria-current="page">關於本站</a>
-        <button type="button" id="theme-toggle" class="sr-icon-btn" title="切換淺色 / 深色模式" aria-label="切換淺色或深色模式">
-          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <line x1="12" y1="2" x2="12" y2="5"></line>
-            <line x1="12" y1="19" x2="12" y2="22"></line>
-            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
-            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
-            <line x1="2" y1="12" x2="5" y2="12"></line>
-            <line x1="19" y1="12" x2="22" y2="12"></line>
-            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
-            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
-          </svg>
-        </button>
+      <h1>關於台灣資料雷達</h1>
+      <p class="hero-sub">一個自己維護的免費工具站，把不好找的公開資訊和常用字表，整理成打開就能用的網頁。</p>
+    </section>
+
+    <section class="doc-section reveal delay-1" aria-label="關於本站說明">
+      <div class="section-head">
+        <div class="section-label">關於本站</div>
+        <span class="section-label mono">03 SECTIONS</span>
       </div>
-    </div>
-  </header>
 
-  <section class="sr-subheader" aria-label="頁面標題">
-    <div class="sr-container sr-subheader-inner">
-      <div class="sr-subheader-left">
-        <nav class="sr-breadcrumb" aria-label="麵包屑導覽">
-          <ol>
-            <li><a href="/">首頁</a></li>
-            <li aria-current="page">關於本站</li>
-          </ol>
-        </nav>
-        <h1 class="sr-page-title">關於 TW Data Radar 台灣資料雷達</h1>
-        <p class="sr-page-desc">專注整理台灣分散的公開資料與高效率免費線上工具，提供清晰的垂直專區體驗。</p>
+      <div class="grid-frame">
+        <span class="crosshair ch-tl mono" aria-hidden="true">+</span>
+        <span class="crosshair ch-tr mono" aria-hidden="true">+</span>
+        <span class="crosshair ch-bl mono" aria-hidden="true">+</span>
+        <span class="crosshair ch-br mono" aria-hidden="true">+</span>
+
+        <div class="doc-stack">
+          <article class="doc-card">
+            <div class="card-top-index mono">
+              <span>01 / WHAT WE BUILD</span>
+              <span>2 CHANNELS</span>
+            </div>
+            <h2>兩個主力專區</h2>
+            <p>平常查票券行情、翻地方板二手文，或背檢定單字，資料常常散在各處。這裡把它們拆成兩個獨立專區，各自有自己的介面和篩選方式，打開不用登入就能直接查。</p>
+
+            <div class="channel-grid">
+              <div class="channel-card" data-channel="ptt">
+                <div class="channel-head">
+                  <span class="icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 12v.01" />
+                      <path d="M16.24 7.76a6 6 0 0 1 0 8.49" />
+                      <path d="M7.76 16.24a6 6 0 0 1 0-8.49" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                      <path d="M4.93 19.07a10 10 0 0 1 0-14.14" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>PTT 跨板資訊整合</h3>
+                    <span class="channel-route mono">/ptt/</span>
+                  </div>
+                </div>
+                <p>整理 <code>e-coupon</code> 電子票券行情，還有全台 7 縣市 35 個地方板的二手買賣、換物與免費贈送。定時同步、擋掉重複文和離群價，找東西或比價省事很多。</p>
+                <div class="channel-foot">
+                  <div class="pill-group">
+                    <a class="pill" href="/ptt/ticket/">電子票券</a>
+                    <a class="pill" href="/ptt/trade/">二手買賣</a>
+                    <a class="pill" href="/ptt/give/">免費贈送</a>
+                  </div>
+                  <a class="enter-link" href="/ptt/">進入專區 <span class="diag-arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+
+              <div class="channel-card" data-channel="lang">
+                <div class="channel-head">
+                  <span class="icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                      <path d="M8 7h6" />
+                      <path d="M8 11h8" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>語言學習工具</h3>
+                    <span class="channel-route mono">/lang/</span>
+                  </div>
+                </div>
+                <p>收錄英、日、法、德核心檢定字表，打開就能查表、刷閃卡、聽發音，也能匯出成 Anki 卡片。學習進度直接留在你自己的瀏覽器裡。</p>
+                <div class="channel-foot">
+                  <div class="pill-group">
+                    <a class="pill" href="/lang/en/">英文</a>
+                    <a class="pill" href="/lang/ja/jlpt/">日檢</a>
+                    <a class="pill" href="/lang/fr/">法文</a>
+                    <a class="pill" href="/lang/de/">德文</a>
+                  </div>
+                  <a class="enter-link" href="/lang/">進入專區 <span class="diag-arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+
+            <p class="doc-note">之後如果有做新的台灣生活資料或查詢小工具，也會慢慢補到首頁。</p>
+          </article>
+
+          <article class="doc-card">
+            <div class="card-top-index mono">
+              <span>02 / HOW IT WORKS</span>
+              <span>PRINCIPLES</span>
+            </div>
+            <h2>幾個堅持的做法</h2>
+            <ul class="doc-list">
+              <li><strong>免註冊、免登入：</strong>全站工具打開就能用，不用建帳號，也不收你的姓名或聯絡資料。</li>
+              <li><strong>PTT 只做索引，不搬原文、不留個資：</strong>不會轉載完整文章內容。公開資料匯出前會自動遮蔽電話號碼、LINE ID 與銀行帳號；實際聯繫和交易都請回到 PTT 原文進行，本站不介入任何交易。</li>
+              <li><strong>語言學習進度存在你自己的裝置：</strong>熟悉度、待複習清單與個人設定都只保存在瀏覽器 <code>localStorage</code>，不會上傳伺服器。字表也會依原開放語料授權（如 CC BY-SA 4.0、CC BY 4.0、MIT）標註出處。</li>
+              <li><strong>廣告與透明揭露：</strong>關於 Cookie、Google AdSense 與聯盟連結的做法，都寫在 <a href="/privacy/">隱私權政策</a> 裡，有興趣可以直接看。</li>
+            </ul>
+          </article>
+
+          <article class="doc-card">
+            <div class="card-top-index mono">
+              <span>03 / CONTACT</span>
+              <span>EMAIL</span>
+            </div>
+            <h2>聯絡站長</h2>
+            <p>遇到資料抓錯、有新工具想法，或者你是 PTT 原發文者、希望修正或移除某筆貼文索引，都可以直接寫信給我。附上簡短說明或原文連結，看到會儘快處理。</p>
+            <div class="contact-row">
+              <a class="contact-chip mono" href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <main class="sr-main-band">
-    <div class="sr-container">
-      <div class="sr-article-stack">
-        <section class="sr-article-card">
-          <h2>平台定位與核心專區</h2>
-          <p>
-            TW Data Radar（twdataradar.com）是一個獨立維護的台灣實用資料與線上工具平台，致力於將分散、難以檢索的公開資訊與學習素材，轉化為免登入、開啟即用的結構化網頁工具。為避免不同主題互相干擾，各專區均採用獨立的導覽與使用流程。
-          </p>
-          <ul>
-            <li><strong><a href="/ptt/">PTT 跨板資訊整合（/ptt/）</a>：</strong>透過自動化排程與結構化解析，整合 PTT e-coupon 電子票券行情與全台 7 縣市 35 個地方板的免費贈送、二手買賣、以物易物與置底集中串，提供跨板去重、離群值過濾與生活圈篩選。</li>
-            <li><strong><a href="/lang/">語言學習專區（/lang/）</a>：</strong>整理開放授權之高頻核心字表與檢定詞彙，提供總表檢索、互動閃卡、語音發音與 Anki CSV 匯出等功能，未來將持續擴充日語與更多自學工具。</li>
-            <li><strong>未來擴充方向：</strong>持續規劃台灣生活數據、地圖視覺化與其他高效率查詢工具，上線後將於總入口陸續開放。</li>
-          </ul>
-        </section>
-
-        <section class="sr-article-card">
-          <h2>運作機制與隱私原則</h2>
-          <ul>
-            <li><strong>PTT 資訊索引與個資遮蔽：</strong>本站不搬運原始文章全文，匯出公開資料前會自動遮蔽電話號碼、LINE ID 與帳號等個人聯絡資訊；所有交易細節與庫存狀態皆以原來源網站為準，本站不介入任何實際交易。</li>
-            <li><strong>語言學習本機儲存與語料授權：</strong>語言學習工具之學習進度、熟悉度標記與個人設定僅儲存於您的裝置瀏覽器 <code>localStorage</code>，不會上傳至伺服器，並依循原開放語料庫授權（如 CC BY-SA 4.0）標註出處。</li>
-            <li><strong>完整隱私權政策：</strong>有關 Cookie、Google AdSense 廣告與資料處理細則，請參閱全站共用之 <a href="/privacy/">隱私權政策</a>。若原發文者希望修正或移除特定文章索引，歡迎來信聯繫處理。</li>
-          </ul>
-        </section>
-
-        <section class="sr-article-card">
-          <h2>聯絡方式</h2>
-          <p>
-            如有資料異常回報、內容移除需求、新工具建議或合作洽談，請來信：<a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
-          </p>
-        </section>
-      </div>
-    </div>
+    <footer class="reveal delay-2">
+      <span>© 2026 TW Data Radar</span>
+      <nav class="footer-links" aria-label="頁尾導覽">
+        <a href="/">總入口</a>
+        <a href="/about/" aria-current="page">關於本站</a>
+        <a href="/privacy/">隱私權政策</a>
+      </nav>
+    </footer>
   </main>
 
-  <footer class="sr-footer">
-    <div class="sr-container sr-footer-inner">
-      <div class="sr-footer-left">
-        <strong>© 2026 TW Data Radar</strong>
-        <span aria-hidden="true">·</span>
-        <span>台灣實用資料與工具平台，專注公開資訊整理與高效率免費線上工具。</span>
-      </div>
-      <div class="sr-footer-right">
-        <a href="/">TW Data Radar 總入口</a>
-        <a href="/privacy/">隱私權政策</a>
-        <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/portal-theme.js?v=20261219c" defer></script>
-  <script src="/shared/analytics.js?v=20261219c" defer></script>
+  <script src="/portal-theme.js?v=20261221a" defer></script>
+  <script src="/shared/analytics.js?v=20261221a" defer></script>
 </body>
 </html>
