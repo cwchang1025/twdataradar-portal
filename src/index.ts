@@ -17,7 +17,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261219c";
+const ASSET_VER = "20261220a";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
@@ -46,18 +46,24 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
     typeof tradeActive === "number" ||
     typeof giveActive === "number" ||
     typeof ticketActive === "number";
+  const hasBreakdown =
+    typeof tradeActive === "number" &&
+    typeof giveActive === "number" &&
+    typeof ticketActive === "number";
 
   const totalLive =
     (tradeActive ?? 0) + (giveActive ?? 0) + (ticketActive ?? 0);
-  const pttCardPill = hasStats
-    ? `架上 ${totalLive} 筆 · 36 看板`
-    : "36 看板 · 定時同步";
 
-  const telemetrySecondValue = hasStats ? `${totalLive} 筆` : "36 看板";
-  const telemetrySecondSub = "e-coupon + 7 縣市 35 地方板";
+  const pttKpiValue = hasStats ? totalLive.toLocaleString("en-US") : "36";
+  const pttKpiUnit = hasStats ? "筆" : "看板";
+  const pttKpiSub =
+    hasStats && hasBreakdown
+      ? `架上即時監測<span class="kpi-sep">·</span>票券 <strong>${ticketActive.toLocaleString("en-US")}</strong><span class="kpi-sep">/</span>二手 <strong>${tradeActive.toLocaleString("en-US")}</strong><span class="kpi-sep">/</span>贈送 <strong>${giveActive.toLocaleString("en-US")}</strong>`
+      : "e-coupon + 7 縣市 35 地方板即時監測";
 
-  const statusText = stats?.lastTicketSyncLabel
-    ? `系統正常 · ${escapeHtml(stats.lastTicketSyncLabel)}`
+  const syncLabel = stats?.lastTicketSyncLabel || stats?.lastMarketSyncLabel;
+  const statusText = syncLabel
+    ? `系統正常 · ${escapeHtml(syncLabel)}`
     : "系統正常 · 自動同步";
 
   return `<!DOCTYPE html>
@@ -85,16 +91,19 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
   <meta name="twitter:image" content="https://twdataradar.com/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("twdr_theme") || localStorage.getItem("taipei_market_theme") || localStorage.getItem("ecoupon_theme");
-        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+        var mode = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/portal.css?v=${ASSET_VER}" />
+  <link rel="stylesheet" href="/portal-home.css?v=${ASSET_VER}" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -122,195 +131,182 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
      crossorigin="anonymous"></script>
 </head>
 <body>
-  <header class="sr-topbar">
-    <div class="sr-container sr-topbar-inner">
-      <div class="sr-topbar-left">
-        <a href="/" class="sr-brand">
-          <span class="sr-brand-dot" aria-hidden="true"></span>
+  <main class="container">
+    <section class="hero reveal">
+      <div class="top-meta">
+        <a href="/" class="brand">
+          <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" opacity="0.28" />
+            <circle cx="12" cy="12" r="5" opacity="0.55" />
+            <line x1="12" y1="12" x2="18.7" y2="5.3" />
+            <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+          </svg>
           <span>TW Data Radar</span>
         </a>
-        <nav class="sr-nav" aria-label="主要導覽">
-          <a href="/" class="sr-nav-link" aria-current="page">首頁</a>
-          <a href="/ptt/" class="sr-nav-link">PTT 跨板資訊整合</a>
-          <a href="/lang/" class="sr-nav-link">語言學習</a>
-        </nav>
-      </div>
 
-      <div class="sr-topbar-right">
-        <span class="sr-status-inline mono">
-          <span class="sr-live-dot" aria-hidden="true"></span>
-          <span>${statusText}</span>
-        </span>
-        <a href="/about/" class="sr-topbar-link">關於本站</a>
-        <button type="button" id="theme-toggle" class="sr-icon-btn" title="切換淺色 / 深色模式" aria-label="切換淺色或深色模式">
-          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <line x1="12" y1="2" x2="12" y2="5"></line>
-            <line x1="12" y1="19" x2="12" y2="22"></line>
-            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
-            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
-            <line x1="2" y1="12" x2="5" y2="12"></line>
-            <line x1="19" y1="12" x2="22" y2="12"></line>
-            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
-            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <section class="sr-hero-band" aria-label="網站簡介與平台指標">
-    <div class="sr-container">
-      <div class="sr-eyebrow">TW DATA RADAR · TAIWAN DATA &amp; PRACTICAL TOOLS</div>
-      <h1 class="sr-hero-title">TW Data Radar｜台灣實用資料與線上工具平台</h1>
-      <p class="sr-hero-sub">
-        整合台灣分散的公開資料與高效率日常工具，目前提供 PTT 跨板資訊整合與語言學習字表專區，並持續擴充更多實用垂直頻道。
-      </p>
-
-      <div class="sr-telemetry-grid">
-        <div class="sr-telemetry-cell">
-          <span class="sr-telemetry-label">已上線專區</span>
-          <strong class="sr-telemetry-value">2 大分類</strong>
-          <span class="sr-telemetry-sub">PTT 跨板資訊整合 / 語言學習</span>
-        </div>
-        <div class="sr-telemetry-cell">
-          <span class="sr-telemetry-label">PTT 即時監測</span>
-          <strong class="sr-telemetry-value">${telemetrySecondValue}</strong>
-          <span class="sr-telemetry-sub">${telemetrySecondSub}</span>
-        </div>
-        <div class="sr-telemetry-cell">
-          <span class="sr-telemetry-label">語言學習字庫</span>
-          <strong class="sr-telemetry-value">4,059 字</strong>
-          <span class="sr-telemetry-sub">TSL + NGSL 1.2 核心字表</span>
-        </div>
-        <div class="sr-telemetry-cell">
-          <span class="sr-telemetry-label">隱私與使用門檻</span>
-          <strong class="sr-telemetry-value">免登入使用</strong>
-          <span class="sr-telemetry-sub">個資遮蔽 · 學習進度存本機</span>
+        <div class="top-actions">
+          <span class="status-pill num">
+            <span class="ping-wrap" aria-hidden="true">
+              <span class="ping-ring"></span>
+              <span class="ping-dot"></span>
+            </span>
+            <span id="sync-status">${statusText}</span>
+          </span>
+          <button id="open-cmdk" class="cmdk-trigger" type="button" aria-label="開啟快速跳轉">
+            <span>快速跳轉</span>
+            <span class="kbd mono">⌘K</span>
+          </button>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切換深淺色模式" title="切換深淺色模式">◐</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <main>
-    <section id="tools" class="sr-main-band" aria-label="專區分類入口">
-      <div class="sr-container">
-        <div class="sr-section-head">
-          <h2 class="sr-section-title">選擇專區分類</h2>
-          <span class="sr-section-meta mono">持續擴充更多實用工具</span>
-        </div>
+      <h1>台灣資料雷達</h1>
+      <p class="hero-sub">公開資料整理與免費線上工具，全站免登入使用。</p>
+    </section>
 
-        <div class="sr-hub-grid is-two-col">
-          <a href="/ptt/" class="sr-hub-card">
-            <div>
-              <div class="sr-hub-card-top">
-                <span class="sr-route-badge">/ptt/</span>
-                <span class="sr-live-pill">${pttCardPill}</span>
-              </div>
-              <h3>PTT 跨板資訊整合</h3>
-              <p>整合 PTT e-coupon 電子票券行情與全台 7 縣市 35 個地方板二手買賣、以物易物及免費贈送清單，提供結構化拆單、MAD 離群值過濾與 21 天跨板去重。</p>
-              <div class="sr-ticker-list">
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">收錄範圍</span>
-                  <span class="sr-ticker-val is-accent">電子票券 / 免費贈送 / 二手換物</span>
-                </div>
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">涵蓋看板</span>
-                  <span class="sr-ticker-val">e-coupon + 7 縣市 35 地方板</span>
-                </div>
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">更新頻率</span>
-                  <span class="sr-ticker-val">每 30–60 分鐘自動同步</span>
-                </div>
-              </div>
-            </div>
-            <div class="sr-card-cta">
-              <span>進入 PTT 跨板資訊整合</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </a>
+    <section class="reveal delay-1" aria-label="專區分類">
+      <div class="section-head">
+        <div class="section-label">已上線專區</div>
+        <span class="section-label mono">02 CHANNELS</span>
+      </div>
 
-          <a href="/lang/" class="sr-hub-card">
-            <div>
-              <div class="sr-hub-card-top">
-                <span class="sr-route-badge">/lang/</span>
-                <span class="sr-live-pill">免費免登入 · 本機儲存</span>
+      <div class="grid-frame">
+        <span class="crosshair ch-tl mono" aria-hidden="true">+</span>
+        <span class="crosshair ch-tr mono" aria-hidden="true">+</span>
+        <span class="crosshair ch-bl mono" aria-hidden="true">+</span>
+        <span class="crosshair ch-br mono" aria-hidden="true">+</span>
+
+        <div class="hub-grid">
+          <article class="hub-card" data-channel="ptt">
+            <div class="card-top-index mono">
+              <span>01 / DATA AGGREGATOR</span>
+              <span>36 BOARDS</span>
+            </div>
+            <div class="card-head">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 12v.01" />
+                  <path d="M16.24 7.76a6 6 0 0 1 0 8.49" />
+                  <path d="M7.76 16.24a6 6 0 0 1 0-8.49" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  <path d="M4.93 19.07a10 10 0 0 1 0-14.14" />
+                </svg>
+              </span>
+              <h2 class="card-title">PTT 跨板資訊整合</h2>
+            </div>
+
+            <p class="card-desc">電子票券行情，以及全台 7 縣市 35 個地方板的二手買賣、以物易物與免費贈送。</p>
+
+            <div class="kpi-block">
+              <div class="kpi-row">
+                <div class="kpi-main">
+                  <span id="ptt-total" class="kpi-value num">${pttKpiValue}</span>
+                  <span class="kpi-unit">${pttKpiUnit}</span>
+                </div>
               </div>
-              <h3>語言學習工具專區</h3>
-              <p>提供結構化核心單字整理與高效率自學工具，目前收錄英語檢定核心字表、閃卡快刷、語音發音與 Anki 匯出功能，未來將持續擴充日語等更多語種。</p>
-              <div class="sr-ticker-list">
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">目前語種</span>
-                  <span class="sr-ticker-val">英語（日語規劃中）</span>
+              <div class="kpi-sub num">${pttKpiSub}</div>
+            </div>
+
+            <div class="card-foot">
+              <div class="pill-group">
+                <a class="pill" href="/ptt/ticket/">電子票券</a>
+                <a class="pill" href="/ptt/trade/">二手買賣</a>
+                <a class="pill" href="/ptt/give/">免費贈送</a>
+              </div>
+              <a class="enter-link" href="/ptt/">進入專區 <span class="diag-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="hub-card" data-channel="lang">
+            <div class="card-top-index mono">
+              <span>02 / VOCABULARY HUB</span>
+              <span>4 LANGUAGES</span>
+            </div>
+            <div class="card-head">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                  <path d="M8 7h6" />
+                  <path d="M8 11h8" />
+                </svg>
+              </span>
+              <h2 class="card-title">語言學習工具</h2>
+            </div>
+
+            <p class="card-desc">英、日、法、德核心檢定字表、閃卡快刷、語音發音與 Anki 匯出，進度存於本機。</p>
+
+            <div class="kpi-block">
+              <div class="kpi-row">
+                <div class="kpi-main">
+                  <span class="kpi-value num">28,927</span>
+                  <span class="kpi-unit">字</span>
                 </div>
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">核心功能</span>
-                  <span class="sr-ticker-val is-accent">總表檢索 / 閃卡快刷 / 發音</span>
-                </div>
-                <div class="sr-ticker-row">
-                  <span class="sr-ticker-name">資料保存</span>
-                  <span class="sr-ticker-val">瀏覽器本機 localStorage</span>
-                </div>
+                <span id="lang-mastered-badge" class="kpi-badge num hidden"></span>
+              </div>
+              <div class="kpi-sub num">
+                核心去重詞彙<span class="kpi-sep">·</span>英 <strong>10,067</strong><span class="kpi-sep">/</span>日 <strong>7,811</strong><span class="kpi-sep">/</span>法 <strong>3,000</strong><span class="kpi-sep">/</span>德 <strong>8,049</strong>
               </div>
             </div>
-            <div class="sr-card-cta">
-              <span>進入語言學習專區</span>
-              <span aria-hidden="true">→</span>
+
+            <div class="card-foot">
+              <div class="pill-group">
+                <a class="pill" href="/lang/en/">英文</a>
+                <a class="pill" href="/lang/ja/jlpt/">日檢</a>
+                <a class="pill" href="/lang/fr/">法文</a>
+                <a class="pill" href="/lang/de/">德文</a>
+              </div>
+              <a class="enter-link" href="/lang/">進入專區 <span class="diag-arrow" aria-hidden="true">↗</span></a>
             </div>
-          </a>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="sr-editorial-band" aria-label="平台設計原則與隱私說明">
-      <div class="sr-container">
-        <h2 class="sr-section-title">平台設計原則與隱私保護</h2>
-        <div class="sr-editorial-grid">
-          <div class="sr-editorial-col">
-            <h3>1. 垂直獨立的專注體驗</h3>
-            <p>
-              每個垂直領域皆擁有獨立的導覽與資訊架構，避免跨主題資訊互相干擾，讓您在查詢情報或學習單字時都能維持專注高效率。
-            </p>
-          </div>
-          <div class="sr-editorial-col">
-            <h3>2. 結構化整理與高效率檢索</h3>
-            <p>
-              無論是自動化排程解析公開看板與離群值過濾，或是整理開放語料庫與互動閃卡，核心目標皆是將分散資訊轉化為立即可用的工具。
-            </p>
-          </div>
-          <div class="sr-editorial-col">
-            <h3>3. 隱私優先與免登入原則</h3>
-            <p>
-              全站無須註冊即可使用。PTT 跨板資訊整合資料不搬運原文全文並自動遮蔽手機與 LINE ID；語言學習進度僅保存於您的裝置本機 <code>localStorage</code>。
-            </p>
-          </div>
+    <details class="drawer reveal delay-2">
+      <summary>關於資料整理機制、更新頻率與隱私保護</summary>
+      <div class="drawer-content">
+        <div class="drawer-col">
+          <h3>PTT 資訊整理機制</h3>
+          <p>涵蓋 e-coupon 與 7 縣市 35 個地方板（共 36 看板），每 30–60 分鐘自動同步，並透過結構化拆單、MAD 離群值過濾與 21 天跨板去重提升檢索效率。</p>
+        </div>
+        <div class="drawer-col">
+          <h3>語言字表與本機儲存</h3>
+          <p>整合公開授權語料庫並去重分級，所有熟悉度、待複習清單與快捷鍵皆僅保存於瀏覽器 <code>localStorage</code>，支援匯出標準 Anki UTF-8 CSV 與 JSON。</p>
+        </div>
+        <div class="drawer-col">
+          <h3>免登入與隱私優先</h3>
+          <p>全站無須建立帳號即可使用。PTT 專區不搬運原文全文並自動遮蔽手機號碼與 LINE ID，不蒐集個人帳號資料。</p>
         </div>
       </div>
-    </section>
-  </main>
+    </details>
 
-  <footer class="sr-footer">
-    <div class="sr-container sr-footer-inner">
-      <div class="sr-footer-left">
-        <strong>© 2026 TW Data Radar</strong>
-        <span aria-hidden="true">·</span>
-        <span>台灣實用資料與工具平台，專注公開資訊整理與高效率免費線上工具。</span>
-      </div>
-      <div class="sr-footer-right">
-        <a href="/ptt/">PTT 跨板資訊整合</a>
-        <a href="/lang/">語言學習</a>
+    <footer class="reveal delay-3">
+      <span>© 2026 TW Data Radar</span>
+      <div class="footer-links">
         <a href="/about/">關於本站</a>
         <a href="/privacy/">隱私權政策</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </main>
 
-  <script src="/portal-theme.js?v=${ASSET_VER}" defer></script>
+  <div id="cmdk-backdrop" class="cmdk-backdrop hidden" role="dialog" aria-modal="true" aria-label="快速跳轉面板">
+    <div class="cmdk-dialog">
+      <div class="cmdk-input-wrap">
+        <span class="cmdk-search-icon" aria-hidden="true">⌕</span>
+        <input id="cmdk-input" class="cmdk-input" type="text" placeholder="搜尋專區、語系或操作（如：多益、票券、深色）..." autocomplete="off" />
+        <span class="kbd mono">ESC</span>
+      </div>
+      <div id="cmdk-list" class="cmdk-list" role="listbox"></div>
+      <div class="cmdk-foot">
+        <span>↑↓ 選擇 · Enter 前往</span>
+        <span>TW Data Radar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/portal-home.js?v=${ASSET_VER}" defer></script>
   <script src="/shared/analytics.js?v=${ASSET_VER}" defer></script>
 </body>
 </html>`;
