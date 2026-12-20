@@ -2,6 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://twdataradar.com/sitemap.xml
-Sitemap: https://twdataradar.com/ptt/sitemap.xml
-Sitemap: https://twdataradar.com/ptt/ticket/sitemap.xml
-Sitemap: https://twdataradar.com/lang/sitemap.xml

@@ -3,7 +3,43 @@ import { Hono, type Context } from "hono";
 type Env = {
   DATA_BUCKET: R2Bucket;
   ASSETS: Fetcher;
+  LANG?: Fetcher;
 };
+
+interface LangStats {
+  total: number;
+  counts: { en: number; ja: number; fr: number; de: number };
+}
+
+// Fallback used only if the language worker's stats.json cannot be read.
+// Keep in sync with twdataradar-lang public/lang/meta/stats.json.
+const LANG_STATS_FALLBACK: LangStats = {
+  total: 37930,
+  counts: { en: 10067, ja: 9309, fr: 10505, de: 8049 },
+};
+
+async function readLangStats(lang: Fetcher | undefined): Promise<LangStats> {
+  if (!lang) return LANG_STATS_FALLBACK;
+  try {
+    const res = await lang.fetch("https://twdataradar.com/lang/meta/stats.json");
+    if (!res.ok) return LANG_STATS_FALLBACK;
+    const data = (await res.json()) as Partial<LangStats>;
+    const counts = data.counts;
+    if (
+      typeof data.total !== "number" ||
+      !counts ||
+      typeof counts.en !== "number" ||
+      typeof counts.ja !== "number" ||
+      typeof counts.fr !== "number" ||
+      typeof counts.de !== "number"
+    ) {
+      return LANG_STATS_FALLBACK;
+    }
+    return { total: data.total, counts };
+  } catch {
+    return LANG_STATS_FALLBACK;
+  }
+}
 
 interface MetaStats {
   tradeActiveCount?: number;
@@ -17,7 +53,7 @@ interface MetaStats {
   updatedAt?: string;
 }
 
-const ASSET_VER = "20261221a";
+const ASSET_VER = "20261221c";
 const CACHE_TTL_SECONDS = 300;
 
 function escapeHtml(value: unknown): string {
@@ -38,7 +74,8 @@ async function readMetaStats(bucket: R2Bucket): Promise<MetaStats | null> {
   }
 }
 
-function renderPortalHomeHtml(stats: MetaStats | null): string {
+function renderPortalHomeHtml(stats: MetaStats | null, lang: LangStats): string {
+  const fmt = (n: number) => n.toLocaleString("en-US");
   const tradeActive = stats?.tradeActiveCount;
   const giveActive = stats?.giveActiveCount;
   const ticketActive = stats?.ticketActiveCount;
@@ -243,13 +280,13 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
             <div class="kpi-block">
               <div class="kpi-row">
                 <div class="kpi-main">
-                  <span class="kpi-value num">28,927</span>
+                  <span class="kpi-value num">${fmt(lang.total)}</span>
                   <span class="kpi-unit">字</span>
                 </div>
                 <span id="lang-mastered-badge" class="kpi-badge num hidden"></span>
               </div>
               <div class="kpi-sub num">
-                核心去重詞彙<span class="kpi-sep">·</span>英 <strong>10,067</strong><span class="kpi-sep">/</span>日 <strong>7,811</strong><span class="kpi-sep">/</span>法 <strong>3,000</strong><span class="kpi-sep">/</span>德 <strong>8,049</strong>
+                核心去重詞彙<span class="kpi-sep">·</span>英 <strong>${fmt(lang.counts.en)}</strong><span class="kpi-sep">/</span>日 <strong>${fmt(lang.counts.ja)}</strong><span class="kpi-sep">/</span>法 <strong>${fmt(lang.counts.fr)}</strong><span class="kpi-sep">/</span>德 <strong>${fmt(lang.counts.de)}</strong>
               </div>
             </div>
 
@@ -265,6 +302,12 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
           </article>
         </div>
       </div>
+    </section>
+
+    <section class="site-intro reveal delay-2" aria-label="關於台灣資料雷達">
+      <h2>什麼是台灣資料雷達？</h2>
+      <p>台灣資料雷達（TW Data Radar）把分散在公開來源、難以快速檢索的台灣在地資訊，整理成免登入、可直接使用的免費線上工具。目前上線的 PTT 跨板資訊整合，彙整電子票券行情與 7 縣市地方板的二手買賣、以物易物與免費贈送資訊，方便用關鍵字與縣市快速篩選；語言學習工具則提供英、日、法、德核心檢定字表、閃卡與 Anki 匯出，協助考生依分級複習。</p>
+      <p>本站重視資料來源透明與隱私：PTT 專區只做結構化摘要並遮蔽個人聯絡資訊，語言學習進度僅保存在你的瀏覽器本機。資料更新機制與限制可見<a href="/about/">關於本站</a>，資料處理方式可見<a href="/privacy/">隱私權政策</a>。</p>
     </section>
 
     <details class="drawer reveal delay-2">
@@ -348,8 +391,11 @@ app.get("/privacy", (c) => c.redirect("/privacy/", 301));
 
 app.get("/", (c) =>
   respondWithEdgeCache(c, async () => {
-    const stats = await readMetaStats(c.env.DATA_BUCKET);
-    const html = renderPortalHomeHtml(stats);
+    const [stats, lang] = await Promise.all([
+      readMetaStats(c.env.DATA_BUCKET),
+      readLangStats(c.env.LANG),
+    ]);
+    const html = renderPortalHomeHtml(stats, lang);
     return new Response(html, {
       status: 200,
       headers: {
