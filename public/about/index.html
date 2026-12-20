@@ -100,8 +100,8 @@
         </div>
       </div>
 
-      <h1>關於 TW Data Radar</h1>
-      <p class="hero-sub">整理台灣日常實用資料與免費小工具，打開就能用、免註冊。</p>
+      <h1>關於 TW Data Radar 台灣資料雷達</h1>
+      <p class="hero-sub">專注於台灣公開資訊結構化整理與免費線上學習工具的獨立平台，致力於提供透明、免登入且高效率的資訊檢索體驗。</p>
     </section>
 
     <div class="grid-frame">
@@ -112,30 +112,55 @@
 
       <div class="stack">
         <section class="card">
-          <h2>目前做什麼</h2>
+          <h2>一、平台定位與建站理念</h2>
           <p>
-            TW Data Radar 是個人維護的公開資料整理與線上工具站，把原本分散、不好翻找的資訊做成免登入就能用的網頁：
+            <strong>TW Data Radar 台灣資料雷達</strong>（<code>https://twdataradar.com/</code>）是由台灣獨立開發者長期維運之公開資訊結構化與實用線上工具平台。網際網路上的社群交易資訊、生活數據與開放學習語料往往分散於不同來源且格式雜亂，本站致力於透過自動化資料清洗、跨來源去重、統計離群值過濾與清晰的介面設計，將零散的公開資料轉化為免註冊、免登入、開啟即用的高品質網頁工具。
           </p>
-          <ul>
-            <li><strong><a href="/ptt/">PTT 票券與地方板（/ptt/）</a>：</strong>定時同步 e-coupon 票券行情與全台 35 個地方板的二手、換物與贈送，順手做去重與價格篩選。</li>
-            <li><strong><a href="/lang/">語言學習工具（/lang/）</a>：</strong>整理公開授權字庫與閃卡、發音與 Anki 匯出，後續也會陸續加入更多自學功能。</li>
-            <li><strong>未來擴充：</strong>有合適的台灣生活數據或查詢小工具，會再補進總入口。</li>
-          </ul>
-        </section>
-
-        <section class="card">
-          <h2>資料處理與隱私</h2>
-          <ul>
-            <li><strong>不搬運全文、遮蔽個資：</strong>PTT 頁面不抓原文全文，也會遮蔽電話、LINE ID 等聯絡資訊；實際交易與庫存以原貼文為準。</li>
-            <li><strong>進度留在本機：</strong>語言學習的熟練度、待複習與設定都存在你的瀏覽器 <code>localStorage</code>，不會傳回伺服器。</li>
-            <li><strong>廣告與政策：</strong>Cookie 與 Google AdSense 說明請看 <a href="/privacy/">隱私權政策</a>；若需修正或下架特定索引，直接來信即可。</li>
-          </ul>
-        </section>
-
-        <section class="card">
-          <h2>聯絡方式</h2>
           <p>
-            有資料異常、移除需求或工具建議，歡迎寄信至 <a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>。
+            為維持良好閱讀體驗並避免不同領域之功能互相干擾，本站採「垂直專區（Vertical Silo）」架構規劃，每個專區皆擁有獨立的導覽邏輯、資料處理流程與篩選工具，讓使用者能更專注於查詢與學習本身。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>二、核心垂直專區與資料整理方法</h2>
+          <ul>
+            <li>
+              <strong><a href="/ptt/">PTT 跨板公開資訊整合（/ptt/）</a>：</strong>透過自動化排程與結構化解析技術，整合 PTT <code>e-coupon</code> <a href="/ptt/ticket/">電子票券即時行情與歷史折數趨勢</a>（導入 MAD 中位數絕對偏差離群值過濾與均價統計模型），並彙整全台 7 縣市 35 個地方板之 <a href="/ptt/trade/">二手買賣與以物易物</a>、<a href="/ptt/give/">免費贈送</a> 與置底集中串，支援跨板去重、生活圈區域與條件篩選。
+            </li>
+            <li>
+              <strong><a href="/lang/">多語系核心字表與自學工具（/lang/）</a>：</strong>整合國際公信力開放語料庫與官方參考詞表，提供去重分級後的四語系核心字庫，涵蓋 <a href="/lang/en/">英文核心總字表</a>（多益 TSL 1.2、NGSL 1.2、NAWL 1.2、BSL 1.2、CEFR-J 與教育部 108 課綱國中 2000 字）、<a href="/lang/ja/jlpt/">日檢 JLPT（N5–N1）</a>、<a href="/lang/fr/">法文（CEFR A1–C2）</a> 與 <a href="/lang/de/">德文（CEFR A1–C2）</a>，內建互動閃卡、語音發音與 Anki UTF-8 CSV / JSON 匯出功能。
+            </li>
+            <li>
+              <strong>未來擴充規劃：</strong>本站將持續評估並開發台灣生活公開數據、地圖視覺化與其他高效率線上查詢工具，待資料品質與測試穩定後陸續於總入口開放。
+            </li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>三、資料合規原則、開源授權、商業模式與免責聲明</h2>
+          <ul>
+            <li>
+              <strong>PTT 公開資料索引與個資保護：</strong>本站僅呈現商品摘要、價格統計、效期、面交區域與原貼文連結，<strong>絕不重製或搬運原始文章全文</strong>；公開資料匯出前均透過自動化規則遮蔽手機號碼、LINE ID、電子郵件及銀行匯款帳號等個人敏感聯絡資訊。
+            </li>
+            <li>
+              <strong>交易中立與免責聲明：</strong>PTT 專區呈現之價格、數量與庫存狀態皆以原網站貼文內容為準，實際洽談均引導返回 PTT 站內信進行。本站僅為公開資訊整理工具，不仲介、不介入、亦不對任何使用者間之私下交易負保證或賠償責任。
+            </li>
+            <li>
+              <strong>開放語料授權與出處標示：</strong>語言學習專區所收錄之詞彙、例句與詞頻資料，均嚴格遵循原語料庫之開源授權條款（包括但不限於 CC BY-SA 4.0、CC BY 4.0 與 MIT 等）並於各工具頁明確標註出處，供個人學習與查詢使用。
+            </li>
+            <li>
+              <strong>商業模式與編輯中立性：</strong>為維持伺服器託管、網域、自動化排程及免費工具之長期開發維護，本站部分頁面導入 Google AdSense 廣告與合法聯盟行銷導購連結。廣告與商業合作均不影響本站資料排序與整理之中立性；詳細 Cookie 與廣告規範請參閱 <a href="/privacy/">隱私權政策</a>。
+            </li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>四、維運透明度與聯絡管道</h2>
+          <p>
+            TW Data Radar 重視資料正確性與使用者權益。如您遇到資料解析異常勘誤、身為 PTT 原發文者欲請求修正或移除特定文章索引（來信時請附上原文網址以利核對），或有開源語料授權與著作權詢問、新工具開發建議及商務合作洽談，歡迎隨時透過電子郵件與我們聯繫：<a href="mailto:twdataradar@gmail.com">twdataradar@gmail.com</a>。
+          </p>
+          <p>
+            我們將於收到來信後儘速進行審核與回覆處理。
           </p>
         </section>
       </div>
