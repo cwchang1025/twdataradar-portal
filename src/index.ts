@@ -3,7 +3,43 @@ import { Hono, type Context } from "hono";
 type Env = {
   DATA_BUCKET: R2Bucket;
   ASSETS: Fetcher;
+  LANG?: Fetcher;
 };
+
+interface LangStats {
+  total: number;
+  counts: { en: number; ja: number; fr: number; de: number };
+}
+
+// Fallback used only if the language worker's stats.json cannot be read.
+// Keep in sync with twdataradar-lang public/lang/meta/stats.json.
+const LANG_STATS_FALLBACK: LangStats = {
+  total: 37930,
+  counts: { en: 10067, ja: 9309, fr: 10505, de: 8049 },
+};
+
+async function readLangStats(lang: Fetcher | undefined): Promise<LangStats> {
+  if (!lang) return LANG_STATS_FALLBACK;
+  try {
+    const res = await lang.fetch("https://twdataradar.com/lang/meta/stats.json");
+    if (!res.ok) return LANG_STATS_FALLBACK;
+    const data = (await res.json()) as Partial<LangStats>;
+    const counts = data.counts;
+    if (
+      typeof data.total !== "number" ||
+      !counts ||
+      typeof counts.en !== "number" ||
+      typeof counts.ja !== "number" ||
+      typeof counts.fr !== "number" ||
+      typeof counts.de !== "number"
+    ) {
+      return LANG_STATS_FALLBACK;
+    }
+    return { total: data.total, counts };
+  } catch {
+    return LANG_STATS_FALLBACK;
+  }
+}
 
 interface MetaStats {
   tradeActiveCount?: number;
@@ -38,7 +74,8 @@ async function readMetaStats(bucket: R2Bucket): Promise<MetaStats | null> {
   }
 }
 
-function renderPortalHomeHtml(stats: MetaStats | null): string {
+function renderPortalHomeHtml(stats: MetaStats | null, lang: LangStats): string {
+  const fmt = (n: number) => n.toLocaleString("en-US");
   const tradeActive = stats?.tradeActiveCount;
   const giveActive = stats?.giveActiveCount;
   const ticketActive = stats?.ticketActiveCount;
@@ -243,13 +280,13 @@ function renderPortalHomeHtml(stats: MetaStats | null): string {
             <div class="kpi-block">
               <div class="kpi-row">
                 <div class="kpi-main">
-                  <span class="kpi-value num">28,927</span>
+                  <span class="kpi-value num">${fmt(lang.total)}</span>
                   <span class="kpi-unit">字</span>
                 </div>
                 <span id="lang-mastered-badge" class="kpi-badge num hidden"></span>
               </div>
               <div class="kpi-sub num">
-                核心去重詞彙<span class="kpi-sep">·</span>英 <strong>10,067</strong><span class="kpi-sep">/</span>日 <strong>7,811</strong><span class="kpi-sep">/</span>法 <strong>3,000</strong><span class="kpi-sep">/</span>德 <strong>8,049</strong>
+                核心去重詞彙<span class="kpi-sep">·</span>英 <strong>${fmt(lang.counts.en)}</strong><span class="kpi-sep">/</span>日 <strong>${fmt(lang.counts.ja)}</strong><span class="kpi-sep">/</span>法 <strong>${fmt(lang.counts.fr)}</strong><span class="kpi-sep">/</span>德 <strong>${fmt(lang.counts.de)}</strong>
               </div>
             </div>
 
@@ -354,8 +391,11 @@ app.get("/privacy", (c) => c.redirect("/privacy/", 301));
 
 app.get("/", (c) =>
   respondWithEdgeCache(c, async () => {
-    const stats = await readMetaStats(c.env.DATA_BUCKET);
-    const html = renderPortalHomeHtml(stats);
+    const [stats, lang] = await Promise.all([
+      readMetaStats(c.env.DATA_BUCKET),
+      readLangStats(c.env.LANG),
+    ]);
+    const html = renderPortalHomeHtml(stats, lang);
     return new Response(html, {
       status: 200,
       headers: {
