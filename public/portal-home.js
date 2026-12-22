@@ -121,7 +121,7 @@
     { label: "PTT 二手買賣與換物", group: "PTT", url: "/ptt/trade/", kw: "ptt trade 二手 買賣 換物" },
     { label: "PTT 免費贈送清單", group: "PTT", url: "/ptt/give/", kw: "ptt give 贈送 免費" },
     { label: "PTT 跨板資訊總覽", group: "PTT", url: "/ptt/", kw: "ptt 總覽 看板 跨板" },
-    { label: "語言學習總覽儀表板", group: "語言", url: "/lang/", kw: "lang 語言 字表 總覽" },
+    { label: "WordRadar 字彙雷達", group: "語言", url: "/lang/", kw: "lang 語言 字表 總覽 wordradar 字彙雷達" },
     { label: "英文核心總字表（多益 / CEFR）", group: "語言", url: "/lang/en/", kw: "en english toeic cefr 多益 英文" },
     { label: "日檢 JLPT N5–N1 字表", group: "語言", url: "/lang/ja/jlpt/", kw: "ja jlpt 日文 日檢 n5 n1" },
     { label: "法文核心字表（L1–L4）", group: "語言", url: "/lang/fr/", kw: "fr french 法文" },
