@@ -139,9 +139,7 @@ function renderPortalHomeHtml(stats: MetaStats | null, lang: LangStats): string 
           if (v === "dark" || v === "light") { saved = v; break; }
         } catch (e) {}
       }
-      var dark = saved
-        ? saved === "dark"
-        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var dark = saved === "dark";
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     })();
   </script>
@@ -198,7 +196,7 @@ function renderPortalHomeHtml(stats: MetaStats | null, lang: LangStats): string 
             <span>快速跳轉</span>
             <span class="kbd mono">⌘K</span>
           </button>
-          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切換深淺色模式" title="切換深淺色模式">◐</button>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切換淺色或深色模式" title="切換淺色或深色模式">◐</button>
         </div>
       </div>
 
