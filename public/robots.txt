@@ -1,4 +1,50 @@
+# TW Data Radar / WordRadar 字彙雷達
+# 本站內容（字表整理、中文釋義、PTT 資料彙整）禁止未經授權以自動化工具、
+# 爬蟲或 AI 系統大量抓取、複製或用於模型訓練。搜尋引擎正常索引不受此限。
+# Automated scraping, bulk downloading, or AI training use of this site's
+# content without permission is prohibited. Search engine indexing is welcome.
+
 User-agent: *
 Allow: /
+
+# AI training / scraping crawlers: disallowed
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
 
 Sitemap: https://twdataradar.com/sitemap.xml
