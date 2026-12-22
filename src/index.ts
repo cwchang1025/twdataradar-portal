@@ -272,7 +272,7 @@ function renderPortalHomeHtml(stats: MetaStats | null, lang: LangStats): string 
                   <path d="M8 11h8" />
                 </svg>
               </span>
-              <h2 class="card-title">語言學習工具</h2>
+              <h2 class="card-title">WordRadar 字彙雷達</h2>
             </div>
 
             <p class="card-desc">英、日、法、德核心檢定字表、閃卡快刷、語音發音與 Anki 匯出，進度存於本機。</p>
@@ -306,7 +306,7 @@ function renderPortalHomeHtml(stats: MetaStats | null, lang: LangStats): string 
 
     <section class="site-intro reveal delay-2" aria-label="關於台灣資料雷達">
       <h2>什麼是台灣資料雷達？</h2>
-      <p>台灣資料雷達（TW Data Radar）把分散在公開來源、難以快速檢索的台灣在地資訊，整理成免登入、可直接使用的免費線上工具。目前上線的 PTT 跨板資訊整合，彙整電子票券行情與 7 縣市地方板的二手買賣、以物易物與免費贈送資訊，方便用關鍵字與縣市快速篩選；語言學習工具則提供英、日、法、德核心檢定字表、閃卡與 Anki 匯出，協助考生依分級複習。</p>
+      <p>台灣資料雷達（TW Data Radar）把分散在公開來源、難以快速檢索的台灣在地資訊，整理成免登入、可直接使用的免費線上工具。目前上線的 PTT 跨板資訊整合，彙整電子票券行情與 7 縣市地方板的二手買賣、以物易物與免費贈送資訊，方便用關鍵字與縣市快速篩選；WordRadar 字彙雷達則提供英、日、法、德核心檢定字表、閃卡與 Anki 匯出，協助考生依分級複習。</p>
       <p>本站重視資料來源透明與隱私：PTT 專區只做結構化摘要並遮蔽個人聯絡資訊，語言學習進度僅保存在你的瀏覽器本機。資料更新機制與限制可見<a href="/about/">關於本站</a>，資料處理方式可見<a href="/privacy/">隱私權政策</a>。</p>
     </section>
 
